@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How do chatbots work? | LING 302 Wiki</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/wiki.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="wiki-shell">
+    <header class="mobile-bar">
+      <a class="site-brand" href="index.html">LING 302 Wiki</a>
+      <button type="button" id="nav-toggle" aria-expanded="false">Menu</button>
+    </header>
+    <aside class="wiki-sidebar" aria-label="Wiki navigation" id="wiki-sidebar">
+      <a class="site-brand" href="index.html">LING 302 Wiki</a>
+      <nav aria-label="Wiki pages">
+        <ul class="nav-list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="how-chatbots-work.html" aria-current="page">How do chatbots work?</a></li>
+          <li><a href="does-it-understand.html">Does it understand?</a></li>
+          <li><a href="does-it-understand-you.html">Does it understand you?</a></li>
+          <li><a href="why-this-matters.html">Why this matters</a></li>
+          <li><a href="what-to-do.html">What to do</a></li>
+          <li><a href="references.html">References</a></li>
+        </ul>
+      </nav>
+      <div class="sidebar-foot"><a class="help-pin" href="what-to-do.html">Find support</a></div>
+    </aside>
+
+    <main id="main-content" class="wiki-main" tabindex="-1">
+      <h1>How do chatbots work?</h1>
+      <p class="lead">Large language models (LLMs) are designed to process and generate human language as text.</p>
+
+      <div class="exhibit-card" data-widget="next-word" role="region" aria-labelledby="next-word-title">
+        <div class="exhibit-bar"><h2 id="next-word-title">Predict the next word</h2></div>
+        <div class="exhibit-body">
+          <p class="storm-sentence">The cat sat on the ...</p>
+          <details class="content-note">
+            <summary>Reveal possible next words</summary>
+            <ul class="prediction-list" aria-label="Illustrative probabilities for the cat example">
+              <li class="prediction-row"><span>mat</span><span class="prob-track" aria-hidden="true"><span class="prob-fill" style="--probability: 50%"></span></span><span class="prob-value">50%</span></li>
+              <li class="prediction-row"><span>floor</span><span class="prob-track" aria-hidden="true"><span class="prob-fill" style="--probability: 30%"></span></span><span class="prob-value">30%</span></li>
+              <li class="prediction-row"><span>sofa</span><span class="prob-track" aria-hidden="true"><span class="prob-fill" style="--probability: 20%"></span></span><span class="prob-value">20%</span></li>
+            </ul>
+          </details>
+          <h3>Try two more prompts</h3>
+          <div class="storm-prompts" role="group" aria-label="Example prompts">
+            <button type="button" class="prompt-tab" aria-pressed="true">I had a rough week.</button>
+            <button type="button" class="prompt-tab" aria-pressed="false">Do we only use 10% of our brains?</button>
+          </div>
+          <p class="storm-caption" data-next-note>Choose a candidate to change the next token in the reply.</p>
+          <p class="storm-rewrite" data-next-prefix>That sounds hard</p>
+          <ul class="storm-predictions" data-predictions></ul>
+          <noscript><p>After “That sounds”, “hard”, “tough”, and “exhausting” are possible next tokens.</p></noscript>
+        </div>
+        <div class="exhibit-foot"><p>All probabilities in this exhibit are illustrative.</p></div>
+      </div>
+
+      <section aria-labelledby="how-llms-work">
+        <h2 id="how-llms-work">How do LLMs work?</h2>
+        <p>At the most fundamental level, LLMs calculate the probability of the next word occurring given a sequence of text.<sup class="cite" id="cite-1"><a href="#ref-1">[1]</a></sup> The text is generally divided into <button type="button" class="term-btn" data-term="Tokens" data-def="A small unit of text that an LLM processes. It can be a whole word, part of a word or punctuation.">tokens</button>, which can be an entire word, a fragment of a word, punctuation or another textual symbol.</p>
+        <p>For example, given the sentence “The cat sat on the …” an LLM calculates the probability of different possible continuations based on patterns learned during training. It then selects a token, which is added to the existing sequence, and repeats the process, generating a response.</p>
+
+        <figure class="figure-plate">
+          <img src="images/next-word-prediction.jpeg" width="676" height="295" loading="lazy" alt="Rows build a sentence one word at a time. Suggested next words appear in grey, and a green to red scale shows how surprising each actual next word was.">
+          <figcaption>“Illustration of language model next-word predictions (on the right in grey) given the preceding context (on the left in black or coloured text). The transparency of the grey predictions indicates their strength. The colour of the final word indicates the language model surprisal when the target word is encountered.” Source: figure archived on ResearchGate.<sup class="cite" id="cite-2"><a href="#ref-2">[2]</a></sup></figcaption>
+        </figure>
+
+        <p>Typically these LLMs are built with large numbers of <button type="button" class="term-btn" data-term="Tunable parameters" data-def="Numerical values (weights) inside a neural network that are adjusted during training to improve its predictions.">tunable parameters</button>. These parameters implement a mathematical function and are adjusted during training to improve its ability to predict tokens. During the process, models are exposed to enormous quantities of text and learn statistical relationships between words, phrases and broader linguistic patterns.<sup class="cite" id="cite-3"><a href="#ref-3">[3]</a></sup> Below we see the comparison of the number of words early LLM models see compared to what a 13-year-old human sees.<sup class="cite" id="cite-4"><a href="#ref-4">[4]</a></sup></p>
+
+        <figure class="figure-plate">
+          <img src="images/babylm-comparison.png" width="1429" height="549" loading="lazy" alt="BabyLM comparison: under 100 million words for a 13-year-old human, 3 billion for BERT, 30 billion for RoBERTa, 200 billion for GPT-3, and 1.4 trillion for Chinchilla.">
+          <figcaption>Estimated language exposure by age 13 compared with training data for four language models. Source: BabyLM Challenge.<sup class="cite" id="cite-5"><a href="#ref-5">[5]</a></sup></figcaption>
+        </figure>
+
+        <p>This technology builds on neural networks, which have been used in other areas of artificial intelligence, including image recognition. Image recognition and language generation involve different tasks and architectures. Both use neural networks to learn patterns from training data. LLMs represent an evolution of these existing machine-learning techniques.<sup class="cite" id="cite-6"><a href="#ref-6">[6]</a></sup></p>
+
+        <figure class="figure-plate">
+          <img src="images/neural-network.png" width="999" height="495" loading="lazy" alt="An illustrated neural network passes a photo of a dog through five connected layers, from pixel detection to identifying features and outputting the label dog.">
+          <figcaption>In this image recognition example, the network processes pixels into edges and features before classifying the image as a dog. Source: original illustration linked in the group draft.<sup class="cite" id="cite-7"><a href="#ref-7">[7]</a></sup></figcaption>
+        </figure>
+      </section>
+
+      <section aria-labelledby="transformer-architecture">
+        <h2 id="transformer-architecture">Transformer architecture: What changed?</h2>
+        <p>Language models have existed for decades and have been used in natural language processing applications, including speech recognition, machine translation, text generation and chatbots.<sup class="cite" id="cite-1b"><a href="#ref-1">[1]</a></sup> However, a significant development occurred in 2017 with the introduction of the <button type="button" class="term-btn" data-def="A neural network architecture that uses attention to identify relationships between different parts of a sequence. It is the foundation of most modern LLMs.">Transformer</button> architecture developed by Vaswani et al.<sup class="cite" id="cite-8"><a href="#ref-8">[8]</a></sup></p>
+        <p>Before Transformers, many language-processing systems relied on recurrent neural networks (RNNs), which processed text sequentially. In other words, information was processed one step at a time, making it difficult to parallelize the training process. Transformers introduced a different approach through a mechanism called attention. This allows the model to consider relationships between different tokens within a sequence at the same time.</p>
+        <p>This architectural change made it possible to process multiple tokens in parallel during training. Combined with increasingly powerful <button type="button" class="term-btn" data-term="GPU Processor" data-def="Graphics Processing Unit. A processor designed to perform many calculations simultaneously, making it useful for training large neural networks.">GPU processors</button>, which are specifically designed for performing large numbers of mathematical calculations simultaneously, Transformers made training larger and more complex language models significantly more practical.<sup class="cite" id="cite-8b"><a href="#ref-8">[8]</a></sup></p>
+
+        <div class="callout-box">
+          <h3>Explore how Transformers work</h3>
+          <p>Transformer Explainer follows a prompt through GPT-2. It shows how the model breaks text into tokens, uses attention to connect tokens in the prompt, and assigns probabilities to possible next tokens.<sup class="cite" id="cite-9"><a href="#ref-9">[9]</a></sup></p>
+          <p><a class="btn" href="https://poloclub.github.io/transformer-explainer/">Open Transformer Explainer (internet required)</a></p>
+        </div>
+      </section>
+
+      <section aria-labelledby="prediction-to-conversation">
+        <h2 id="prediction-to-conversation">From prediction to conversation</h2>
+        <p>The development of Transformers helped enable many of the LLMs you have likely heard about or interacted with today. Examples of these LLM-based conversational systems include ChatGPT, Claude, Grok and DeepSeek. However, these systems have typically undergone further training and development to follow instructions and produce more conversational responses.</p>
+        <p>For example, <button type="button" class="term-btn" data-term="Supervised fine-tuning" data-def="Further training a model using examples of desirable responses so it learns to follow instructions.">supervised fine-tuning</button> exposes a model to examples of desired responses, helping it learn to follow instructions. Another technique, reinforcement learning from human feedback (<button type="button" class="term-btn" data-def="Reinforcement Learning from Human Feedback. A technique that uses human preferences to help shape a model's responses.">RLHF</button>), uses human preferences to further shape the model’s responses.<sup class="cite" id="cite-10"><a href="#ref-10">[10]</a></sup> These techniques help models produce responses that are more conversational, relevant and aligned with what users expect.</p>
+        <p>The result is a technology that appears to communicate with us in remarkably natural ways. Although these systems produce convincing responses as they summarize information, write essays, generate code, and solve mathematical problems, their ability to communicate should not be mistaken for human understanding, feelings or intentions.</p>
+        <p>Yet, people are increasingly using these systems for more than information and productivity. A 2026 survey by Elon University’s Imagining the Digital Future Center found that “27% of internet-using adults in the United States use AI systems for social, emotional and personal purposes.”<sup class="cite" id="cite-11"><a href="#ref-11">[11]</a></sup></p>
+        <p>This is significant, and we must be cautious against assuming LLMs truly behave like humans. Their ability to produce natural language, respond to emotional cues and adopt communication styles that are familiar can encourage users to attribute human-like characteristics to them. This tendency comes from the technology’s capabilities and the way humans interpret social cues during communication. The implications of this tendency, particularly regarding what LLMs really understand, are explored in <a href="does-it-understand.html">the following section</a>.</p>
+      </section>
+
+      <section aria-labelledby="glossary-title">
+        <h2 id="glossary-title">Glossary</h2>
+        <dl>
+          <dt><button type="button" class="term-btn" data-def="A small unit of text that an LLM processes. It can be a whole word, part of a word or punctuation.">Tokens</button></dt>
+          <dd>A small unit of text that an LLM processes. It can be a whole word, part of a word or punctuation.</dd>
+          <dt><button type="button" class="term-btn" data-def="Numerical values (weights) inside a neural network that are adjusted during training to improve its predictions.">Tunable parameters</button></dt>
+          <dd>Numerical values (weights) inside a neural network that are adjusted during training to improve its predictions.</dd>
+          <dt><button type="button" class="term-btn" data-def="A neural network architecture that uses attention to identify relationships between different parts of a sequence. It is the foundation of most modern LLMs.">Transformer</button></dt>
+          <dd>A neural network architecture that uses attention to identify relationships between different parts of a sequence. It is the foundation of most modern LLMs.</dd>
+          <dt><button type="button" class="term-btn" data-def="Graphics Processing Unit. A processor designed to perform many calculations simultaneously, making it useful for training large neural networks.">GPU Processor</button></dt>
+          <dd>Graphics Processing Unit. A processor designed to perform many calculations simultaneously, making it useful for training large neural networks.</dd>
+          <dt><button type="button" class="term-btn" data-def="Further training a model using examples of desirable responses so it learns to follow instructions.">Supervised fine-tuning</button></dt>
+          <dd>Further training a model using examples of desirable responses so it learns to follow instructions.</dd>
+          <dt><button type="button" class="term-btn" data-def="Reinforcement Learning from Human Feedback. A technique that uses human preferences to help shape a model's responses.">RLHF</button></dt>
+          <dd>Reinforcement Learning from Human Feedback. A technique that uses human preferences to help shape a model's responses.</dd>
+        </dl>
+      </section>
+
+      <section class="refs-section" aria-labelledby="references-title">
+        <h2 id="references-title">References</h2>
+        <ol class="refs-list">
+          <li id="ref-1">Mitchell, Melanie (2024). <a href="https://doi.org/10.21428/e2759450.2bb20e3c">“Large language models.”</a> <cite>Open Encyclopedia of Cognitive Science.</cite> <a href="#cite-1" aria-label="Back to reference 1, first citation">&#8617;<sup>1</sup></a> <a href="#cite-1b" aria-label="Back to reference 1, second citation">&#8617;<sup>2</sup></a></li>
+          <li id="ref-2"><a href="https://www.researchgate.net/figure/Illustration-of-language-model-next-word-predictions-on-the-right-in-grey-given-the_fig1_361312973">“Illustration of language model next-word predictions.”</a> Figure 1, via ResearchGate. <a href="#cite-2" aria-label="Back to reference 2 in the text">&#8617;</a></li>
+          <li id="ref-3">Brown, Tom B., et al. (2020). <a href="https://doi.org/10.48550/arXiv.2005.14165">“Language models are few-shot learners.”</a> arXiv:2005.14165. <a href="#cite-3" aria-label="Back to reference 3 in the text">&#8617;</a></li>
+          <li id="ref-4">Frank, Michael C. (2023). <a href="https://doi.org/10.31234/osf.io/qzbgx">“Bridging the data gap between children and large language models.”</a> PsyArXiv. <a href="#cite-4" aria-label="Back to reference 4 in the text">&#8617;</a></li>
+          <li id="ref-5">BabyLM Challenge. <a href="https://babylm.github.io/">Language exposure and training data comparison.</a> <a href="#cite-5" aria-label="Back to reference 5 in the text">&#8617;</a></li>
+          <li id="ref-6">LeCun, Yann; Bengio, Yoshua; and Hinton, Geoffrey (2015). <a href="https://doi.org/10.1038/nature14539">“Deep learning.”</a> <cite>Nature</cite> 521 (7553), pp. 436 to 444. <a href="#cite-6" aria-label="Back to reference 6 in the text">&#8617;</a></li>
+          <li id="ref-7">“Neural Networks.” <a href="https://cdn.prod.website-files.com/66817171a08a935845b83645/68db97c050642b88fee9f39d_6720377fb1aad73bbc9930a2_Neural%2520Networks.png">Original image source</a> supplied in the group draft. <a href="#cite-7" aria-label="Back to reference 7 in the text">&#8617;</a></li>
+          <li id="ref-8">Vaswani, Ashish, et al. (2017). <a href="https://arxiv.org/abs/1706.03762">“Attention Is All You Need.”</a> <cite>Advances in Neural Information Processing Systems</cite> 30. <a href="#cite-8" aria-label="Back to reference 8, first citation">&#8617;<sup>1</sup></a> <a href="#cite-8b" aria-label="Back to reference 8, second citation">&#8617;<sup>2</sup></a></li>
+          <li id="ref-9">Polo Club of Data Science. <a href="https://poloclub.github.io/transformer-explainer/">Transformer Explainer.</a> Georgia Tech. <a href="#cite-9" aria-label="Back to reference 9 in the text">&#8617;</a></li>
+          <li id="ref-10">Ouyang, Long, et al. (2022). <a href="https://arxiv.org/pdf/2203.02155">“Training language models to follow instructions with human feedback.”</a> arXiv:2203.02155. <a href="#cite-10" aria-label="Back to reference 10 in the text">&#8617;</a></li>
+          <li id="ref-11">Imagining the Digital Future Center and Elon University Poll (2026). <a href="https://imaginingthedigitalfuture.org/wp-content/uploads/2026/06/AI-Companions-topline-methodology-6_26.pdf">“The rise of AI companions: A national survey.”</a> Elon University. <a href="#cite-11" aria-label="Back to reference 11 in the text">&#8617;</a></li>
+        </ol>
+      </section>
+
+      <nav class="page-nav" aria-label="Previous and next pages">
+        <a href="index.html" rel="prev">Previous: Home</a>
+        <a href="does-it-understand.html" rel="next">Next: Does it understand?</a>
+      </nav>
+      <footer class="site-footer">&copy; 2026 Ian Smith, Jason Spiker, Annie Van Keer, Andrew Robertson, Bishesh, Nandini Seth</footer>
+    </main>
+
+    <aside class="wiki-rail" aria-label="Connected mechanisms and cases">
+      <section class="infobox" aria-labelledby="mechanisms-title">
+        <h2 id="mechanisms-title">Linked Mechanisms</h2>
+        <ul>
+          <li><a href="how-chatbots-work.html#how-llms-work">Next-token prediction</a></li>
+          <li><a href="does-it-understand.html">Form and meaning</a></li>
+          <li><a href="does-it-understand-you.html">Social cues and trust</a></li>
+        </ul>
+      </section>
+      <section class="infobox" aria-labelledby="cases-title">
+        <h2 id="cases-title">Linked Cases</h2>
+        <ul>
+          <li><a href="why-this-matters.html#case-allan-brooks">Allan Brooks</a></li>
+          <li><a href="why-this-matters.html#case-florida-teen">Florida teen</a></li>
+          <li><a href="why-this-matters.html#case-soelberg">Soelberg case</a></li>
+          <li><a href="why-this-matters.html#case-ceccanti">Ceccanti case</a></li>
+          <li><a href="why-this-matters.html#case-mata-avianca">Mata v. Avianca</a></li>
+        </ul>
+      </section>
+    </aside>
+  </div>
+</body>
+</html>

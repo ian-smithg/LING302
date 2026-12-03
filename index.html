@@ -3,43 +3,130 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>LING302</title>
+  <title>Home | LING 302 Wiki</title>
   <link rel="stylesheet" href="css/style.css">
+  <script src="js/wiki.js" defer></script>
 </head>
 <body>
-  <header>
-    <!-- Put an icon/logo here -->
-    <h1>LING302</h1>
-  </header>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="wiki-shell">
+    <header class="mobile-bar">
+      <a class="site-brand" href="index.html">LING 302 Wiki</a>
+      <button type="button" id="nav-toggle" aria-expanded="false">Menu</button>
+    </header>
+    <aside class="wiki-sidebar" aria-label="Wiki navigation" id="wiki-sidebar">
+      <a class="site-brand" href="index.html">LING 302 Wiki</a>
+      <nav aria-label="Wiki pages">
+        <ul class="nav-list">
+          <li><a href="index.html" aria-current="page">Home</a></li>
+          <li><a href="how-chatbots-work.html">How do chatbots work?</a></li>
+          <li><a href="does-it-understand.html">Does it understand?</a></li>
+          <li><a href="does-it-understand-you.html">Does it understand you?</a></li>
+          <li><a href="why-this-matters.html">Why this matters</a></li>
+          <li><a href="what-to-do.html">What to do</a></li>
+          <li><a href="references.html">References</a></li>
+        </ul>
+      </nav>
+      <div class="sidebar-foot"><a class="help-pin" href="what-to-do.html">Find support</a></div>
+    </aside>
 
-  <!-- Sidebar and main content sit side by side inside this container -->
-  <div class="container">
-    <!-- Sidebar, all of our pages are accessed from here -->
-    <div class="sidebar">
-      <h3>Sidebar</h3>
-      <ul>
-        <li><a href="index.html">Home</a></li>
-        <li><a href="page-1.html">Topic 1</a></li>
-        <li><a href="page-2.html">Topic 2</a></li>
-        <li><a href="#">References</a></li>
-      </ul>
-    </div>
+    <main id="main-content" class="wiki-main" tabindex="-1">
+      <h1>When chatbots feel human</h1>
+      <p class="lead">We are students at the University of Calgary in Alberta, Canada. We all did a course learning about large language models (LLMs) and one thing in particular stood out to us: people and their relationships with LLMs, and the dangers of these relationships.</p>
 
-    <main>
-      <section>
-        <h2>Welcome</h2>
-        <p>Content here</p>
+      <div id="storm-exhibit" class="exhibit-card" role="region" aria-labelledby="storm-title">
+        <div class="exhibit-bar"><h2 id="storm-title">Alphabet Storm</h2></div>
+        <div class="exhibit-body">
+          <div class="storm-interface">
+            <div class="storm-prompts" role="group" aria-label="Example prompts">
+              <button type="button" class="prompt-tab" aria-pressed="true">I had a rough week.</button>
+              <button type="button" class="prompt-tab" aria-pressed="false">Do we only use 10% of our brains?</button>
+            </div>
+            <button type="button" id="toggle-storm-btn" aria-controls="storm-details" aria-expanded="false">Show the storm</button>
+            <div class="storm-stage">
+              <p class="storm-sentence">That sounds hard. Want to talk about it?</p>
+              <div class="storm-tokens" hidden></div>
+              <div class="storm-scatter" aria-hidden="true" hidden></div>
+            </div>
+            <div class="storm-details" id="storm-details" hidden>
+              <p id="storm-caption" class="storm-caption">Choose a prediction or press the outlined token to cycle through the choices.</p>
+              <ul class="storm-predictions" data-predictions aria-describedby="storm-caption"></ul>
+              <p class="storm-rewrite"></p>
+            </div>
+            <noscript><p>In this example, “tough” and “exhausting” are also possible next tokens after “That sounds”.</p></noscript>
+          </div>
+        </div>
+        <div class="exhibit-foot"><p>The replies and probabilities are illustrative.</p></div>
+      </div>
+
+      <section aria-labelledby="why-we-made-this">
+        <h2 id="why-we-made-this">Why we made this project</h2>
+        <p>We were tasked with doing a final project about something that we had learned or found particularly concerning throughout the course. As we explored the capabilities of LLMs, we became increasingly interested in how people interact with them, particularly as these technologies become more commonplace in our everyday lives. We decided to create a public service announcement (PSA) in the form of a website to explore this issue and demonstrate our thesis:</p>
+        <div class="thesis-band">
+          <p>While it feels as though LLMs understand and are human, most people don’t understand that they just predict likely words.<sup class="cite" id="cite-1"><a href="#ref-1">[1]</a></sup> This technology has created chatbots that are fluent in our language, which triggers cues in us on who to trust. Some people can mistake a chatbot for a real conversational partner and that carries a real risk; therefore, we must be cautious against anthropomorphising them and treating them as your friend.</p>
+        </div>
+        <p>LLMs have become increasingly accessible, and chatbots are now being used for everything, from answering everyday questions to providing companionship and emotional support.<sup class="cite" id="cite-2"><a href="#ref-2">[2]</a></sup> Their ability to communicate in a natural, conversational way can make interactions feel surprisingly personal. They can remember details, respond with apparent empathy, and adapt their language to the person they are talking to. However, the feeling of having a genuine connection does not necessarily mean that one exists.</p>
+        <p>This is where we believe the risks begin. When we start treating these systems as people, it becomes much easier to forget what they actually are and what their limitations are. The consequences can extend beyond simply misunderstanding how the technology works, potentially affecting people’s relationships, emotional well-being, decisions, and even in some unfortunate circumstances, their lives.</p>
+        <p>LLMs can be useful. Our goal with this website is to encourage people to think critically about how they interact with these systems, understand the technology behind them, and recognize the difference between a chatbot that can imitate human conversation and a person who can genuinely participate in one.</p>
       </section>
 
-      <section class="card">
-        <h2>Card</h2>
-        <p>Card section</p>
+      <section aria-labelledby="reading-path">
+        <h2 id="reading-path">From word prediction to real cases</h2>
+        <ol class="chain-grid" role="list">
+          <li class="chain-item">
+            <h3><a href="how-chatbots-work.html">1. How do chatbots work?</a></h3>
+            <p>See how a model builds a reply one token at a time.</p>
+          </li>
+          <li class="chain-item">
+            <h3><a href="does-it-understand.html">2. Does it understand?</a></h3>
+            <p>See what happens when a familiar puzzle changes one detail.</p>
+          </li>
+          <li class="chain-item">
+            <h3><a href="does-it-understand-you.html">3. Does it understand you?</a></h3>
+            <p>Look at the social cues that make a reply feel personal.</p>
+          </li>
+          <li class="chain-item">
+            <h3><a href="why-this-matters.html">4. Why this matters</a></h3>
+            <p>Read cases where people put their trust in chatbot replies.</p>
+          </li>
+        </ol>
       </section>
+
+      <section class="refs-section" aria-labelledby="references-title">
+        <h2 id="references-title">References</h2>
+        <ol class="refs-list">
+          <li id="ref-1">Mitchell, Melanie (2024). <a href="https://doi.org/10.21428/e2759450.2bb20e3c">“Large language models.”</a> <cite>Open Encyclopedia of Cognitive Science.</cite> <a href="#cite-1" aria-label="Back to reference 1 in the text">&#8617;</a></li>
+          <li id="ref-2">Imagining the Digital Future Center and Elon University Poll (2026). <a href="https://imaginingthedigitalfuture.org/wp-content/uploads/2026/06/AI-Companions-topline-methodology-6_26.pdf">“The rise of AI companions: A national survey.”</a> Elon University. <a href="#cite-2" aria-label="Back to reference 2 in the text">&#8617;</a></li>
+        </ol>
+      </section>
+
+      <nav class="page-nav" aria-label="Previous and next pages">
+        <a href="references.html" rel="prev">Previous: References</a>
+        <a href="how-chatbots-work.html" rel="next">Next: How do chatbots work?</a>
+      </nav>
+      <footer class="site-footer">&copy; 2026 Ian Smith, Jason Spiker, Annie Van Keer, Andrew Robertson, Bishesh, Nandini Seth</footer>
     </main>
-  </div>
 
-  <footer>
-    <p>&copy; 2026 Ian Smith, Jason Spiker, Annie Van Keer, Andrew Robertson, Bishesh, Nandini Seth</p>
-  </footer>
+    <aside class="wiki-rail" aria-label="Connected mechanisms and cases">
+      <section class="infobox" aria-labelledby="mechanisms-title">
+        <h2 id="mechanisms-title">Linked Mechanisms</h2>
+        <ul>
+          <li><a href="how-chatbots-work.html">Next-token prediction</a></li>
+          <li><a href="does-it-understand.html">Form and meaning</a></li>
+          <li><a href="does-it-understand-you.html">Social cues and trust</a></li>
+        </ul>
+      </section>
+      <section class="infobox" aria-labelledby="cases-title">
+        <h2 id="cases-title">Linked Cases</h2>
+        <ul>
+          <li><a href="why-this-matters.html#case-allan-brooks">Allan Brooks</a></li>
+          <li><a href="why-this-matters.html#case-florida-teen">Florida teen</a></li>
+          <li><a href="why-this-matters.html#case-soelberg">Soelberg case</a></li>
+          <li><a href="why-this-matters.html#case-ceccanti">Ceccanti case</a></li>
+          <li><a href="why-this-matters.html#case-mata-avianca">Mata v. Avianca</a></li>
+        </ul>
+      </section>
+    </aside>
+  </div>
 </body>
 </html>

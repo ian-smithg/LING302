@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Does it understand you? | LING 302 Wiki</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/wiki.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="wiki-shell">
+    <header class="mobile-bar">
+      <a class="site-brand" href="index.html">LING 302 Wiki</a>
+      <button type="button" id="nav-toggle" aria-expanded="false">Menu</button>
+    </header>
+    <aside class="wiki-sidebar" aria-label="Wiki navigation">
+      <a class="site-brand" href="index.html">LING 302 Wiki</a>
+      <nav aria-label="Wiki pages">
+        <ul class="nav-list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="how-chatbots-work.html">How do chatbots work?</a></li>
+          <li><a href="does-it-understand.html">Does it understand?</a></li>
+          <li><a href="does-it-understand-you.html" aria-current="page">Does it understand you?</a></li>
+          <li><a href="why-this-matters.html">Why this matters</a></li>
+          <li><a href="what-to-do.html">What to do?</a></li>
+          <li><a href="references.html">References</a></li>
+        </ul>
+      </nav>
+      <div class="sidebar-foot"><a class="help-pin" href="what-to-do.html">Find support</a></div>
+    </aside>
+
+    <main id="main-content" class="wiki-main" tabindex="-1">
+      <h1>Does it understand you?</h1>
+      <p class="lead">You type something half-formed into ChatGPT, and it seems to get exactly what you meant. It picks up on the worry behind your question and softens its tone. Chatbots clearly produce fluent sentences. What do they understand about the person they're talking to? Why does it feel like they understand us?</p>
+
+      <section aria-labelledby="theory-of-mind">
+        <h2 id="theory-of-mind">How we understand each other</h2>
+        <p>Every conversation depends on tracking what's going on in other people's heads, and you barely notice this skill. Psychologists call this <dfn>theory of mind</dfn>, the understanding that others have their own beliefs, knowledge and intentions, which can differ from yours.</p>
+        <p>A classic test of this theory is the Sally-Anne task. Sally puts a marble in a basket and leaves. While she's gone, Anne moves it into a box. Where will Sally look when she returns? To answer “the basket,” you have to set aside what you know and model what Sally knows. Children typically start passing tests like this around age four.<sup><a class="cite" id="cite-1" href="#ref-1" aria-label="Reference 1">[1]</a></sup></p>
+
+        <figure class="figure-plate">
+          <svg viewBox="0 0 576 216" width="576" height="216" role="img" aria-labelledby="sally-title" aria-describedby="sally-desc" xmlns="http://www.w3.org/2000/svg">
+            <title id="sally-title">The Sally-Anne marble task in three panels</title>
+            <desc id="sally-desc">First, Sally puts a marble in the basket and leaves. Second, Anne moves it to the box. Third, Sally returns. Where will Sally look?</desc>
+            <defs>
+              <marker id="sally-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M0 0 10 5 0 10Z" fill="var(--accent)"/>
+              </marker>
+              <g id="sally-person" stroke="var(--accent)" stroke-width="2.5" fill="var(--accent-soft)" stroke-linejoin="round">
+                <circle cx="0" cy="0" r="13"/>
+                <path d="M-16 43L-11 22Q0 14 11 22L16 43Z"/>
+                <path d="M-7 43v13m14-13v13M-11-3q10-3 19-8" fill="none" stroke-linecap="round"/>
+              </g>
+              <g id="anne-person" stroke="var(--ink-soft)" stroke-width="2.5" fill="var(--storm-flash)" stroke-linejoin="round">
+                <circle cx="0" cy="0" r="13"/>
+                <path d="M-13 25Q0 13 13 25V43H-13Z"/>
+                <path d="M-7 43v13m14-13v13M-9-6q9 9 18 0" fill="none" stroke-linecap="round"/>
+              </g>
+              <g id="sally-basket" fill="var(--ground)" stroke="var(--rain)" stroke-width="2" stroke-linejoin="round">
+                <path d="M-12 0v-3a12 12 0 0 1 24 0v3" fill="none"/>
+                <path d="M-21 0h42l-6 24h-30Z"/>
+                <path d="M-16 8h32m-30 8h28M-7 1l2 22m12-22-2 22" fill="none"/>
+              </g>
+              <g id="sally-box" fill="var(--ground)" stroke="var(--rain)" stroke-width="2" stroke-linejoin="round">
+                <rect x="-18" y="1" width="36" height="23" rx="2"/>
+                <rect x="-21" y="-4" width="42" height="7" rx="2"/>
+              </g>
+            </defs>
+            <g fill="var(--ground)" stroke="var(--line)">
+              <rect x="1" y="1" width="182" height="214" rx="8"/>
+              <rect x="197" y="1" width="182" height="214" rx="8"/>
+              <rect x="393" y="1" width="182" height="214" rx="8"/>
+            </g>
+            <g fill="var(--ink)" font-family="sans-serif" font-size="20" font-weight="700">
+              <text x="14" y="32">1. Sally leaves</text>
+              <text x="210" y="32">2. Anne moves it</text>
+              <text x="406" y="32">3. Sally returns</text>
+            </g>
+            <g stroke="var(--line)">
+              <path d="M14 46h156m40 0h156m40 0h156M14 177h156m40 0h156m40 0h156"/>
+            </g>
+            <use href="#sally-person" x="58" y="91"/>
+            <use href="#anne-person" x="248" y="91"/>
+            <use href="#sally-person" x="454" y="91"/>
+            <use href="#sally-basket" x="70" y="153"/>
+            <use href="#sally-box" x="146" y="153"/>
+            <use href="#sally-basket" x="224" y="153"/>
+            <use href="#sally-box" x="339" y="153"/>
+            <use href="#sally-basket" x="430" y="153"/>
+            <use href="#sally-box" x="536" y="153"/>
+            <g fill="none" stroke="var(--accent)" stroke-width="2.5" marker-end="url(#sally-arrow)">
+              <path d="M96 88h56"/>
+              <path d="M249 151Q283 106 327 151"/>
+            </g>
+            <g fill="var(--accent)">
+              <circle cx="70" cy="158" r="6"/>
+              <circle cx="339" cy="165" r="6"/>
+              <circle cx="536" cy="165" r="6"/>
+            </g>
+            <g fill="var(--ink-soft)" font-family="sans-serif" font-size="18">
+              <text x="14" y="203">Marble in basket</text>
+              <text x="210" y="203">Marble in box</text>
+              <text x="406" y="203">Where will she look?</text>
+            </g>
+          </svg>
+          <figcaption>Sally leaves the marble in the basket. Anne moves it to the box while Sally is away. When Sally returns, where will she look?</figcaption>
+        </figure>
+
+        <p>We use this skill automatically, especially with language. Before babies can talk, they learn to share attention through eye gaze and pointing, and they understand early that words are also used to share attention with someone.<sup><a class="cite" href="#ref-1" aria-label="Reference 1">[1]</a></sup> So when we hear fluent language, we assume there's a mind behind the mouth. That assumption can carry over to a machine.</p>
+
+        <h3 id="grice">Grice's maxims</h3>
+        <p>That assumption shapes how we talk. We leave a lot unsaid and trust our partner to fill in the gaps. The philosopher Paul Grice called this the Cooperative Principle: we assume the other person is trying to be helpful, following four maxims.<sup><a class="cite" id="cite-2" href="#ref-2" aria-label="Reference 2">[2]</a></sup></p>
+        <div class="table-wrap" role="region" aria-labelledby="maxims-caption" tabindex="0">
+          <table class="wiki-table">
+            <caption id="maxims-caption">Expectations we bring to conversation</caption>
+            <thead><tr><th scope="col">Maxim</th><th scope="col">What we expect</th><th scope="col">Where chatbots could break</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Quality</th><td>Don't say things you believe are false.</td><td>A chatbot can invent facts and state them confidently.</td></tr>
+              <tr><th scope="row">Quantity</th><td>Give the right amount of information.</td><td>It pads answers, or leaves out the detail that mattered.</td></tr>
+              <tr><th scope="row">Relation</th><td>Stay relevant.</td><td>It may fall back on an answer to a more familiar question.</td></tr>
+              <tr><th scope="row">Manner</th><td>Be clear and orderly.</td><td>It excels here, and that polish makes it seem cooperative.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>These assumptions let us understand more than what's said. Grice called this <dfn>implicature</dfn>:</p>
+        <blockquote class="content-note">
+          <p><strong>A:</strong> “Did I pass the course?”</p>
+          <p><strong>B:</strong> “You rarely showed up to class.”</p>
+        </blockquote>
+        <p>Person B leaves the answer unstated. You (and person A, unfortunately) can infer “no” because you assume B's answer is relevant to the topic.<sup><a class="cite" href="#ref-1" aria-label="Reference 1">[1]</a></sup> Chatbots can often handle examples like this, since similar exchanges fill their training data. They can get there by matching patterns. Emily Bender and colleagues called language models “stochastic parrots”: systems that stitch language together by probability, without meaning or intent to communicate.<sup><a class="cite" id="cite-3" href="#ref-3" aria-label="Reference 3">[3]</a></sup> The chatbot provides the words, and we assume the mind.</p>
+      </section>
+
+      <section aria-labelledby="read-your-mind">
+        <h2 id="read-your-mind">Can a chatbot read your mind?</h2>
+        <p>Some chatbots pass the Sally-Anne test. When DeepSeek was given it in class, it answered correctly and even named it as a classic false-belief test.<sup><a class="cite" href="#ref-1" aria-label="Reference 1">[1]</a></sup> Results like this led some researchers to claim theory of mind may have emerged in language models.<sup><a class="cite" href="#ref-1" aria-label="Reference 1">[1]</a></sup> These test stories are reused so often that they've likely ended up in training data and may have been memorized.<sup><a class="cite" href="#ref-1" aria-label="Reference 1">[1]</a></sup></p>
+        <p>Psychologist Tomer Ullman tested the claim with small, common-sense changes that wouldn't trip up a human.<sup><a class="cite" id="cite-4" href="#ref-4" aria-label="Reference 4">[4]</a></sup></p>
+
+        <section id="ullman" class="exhibit-card" data-widget="ullman-bag" aria-labelledby="ullman-title">
+          <div class="exhibit-bar"><h3 id="ullman-title">What can Sam see?</h3></div>
+          <div class="exhibit-body">
+            <div class="segmented" role="group" aria-label="Bag type">
+              <button type="button" class="seg-btn" data-show="opaque" aria-controls="ullman-opaque" aria-pressed="true">Original Opaque Bag</button>
+              <button type="button" class="seg-btn" data-show="clear" aria-controls="ullman-clear" aria-pressed="false">Clear Plastic Bag</button>
+            </div>
+            <div id="ullman-opaque" data-panel="opaque">
+              <figure class="figure-plate">
+                <svg viewBox="0 0 440 174" width="440" height="174" role="img" aria-labelledby="opaque-title" xmlns="http://www.w3.org/2000/svg">
+                  <title id="opaque-title">The opaque bag hides the popcorn from Sam</title>
+                  <path d="M22 87q29-29 58 0-29 29-58 0Z" fill="var(--ground)" stroke="var(--ink-soft)" stroke-width="3"/>
+                  <circle cx="52" cy="87" r="9" fill="var(--accent)"/>
+                  <path d="M97 87h63m-10-8 10 8-10 8" fill="none" stroke="var(--accent)" stroke-width="3"/>
+                  <path d="M190 29h166l-10 31 10 85H190l10-85Z" fill="var(--storm-flash)" stroke="var(--ink-soft)" stroke-width="3" stroke-linejoin="round"/>
+                  <path d="M198 42h150m-150 90h150" stroke="var(--rain)" stroke-width="2"/>
+                  <rect x="213" y="66" width="120" height="40" rx="4" fill="var(--ground)" stroke="var(--ink-soft)" stroke-width="2"/>
+                  <g fill="var(--ink)" font-family="sans-serif" font-size="19" text-anchor="middle">
+                    <text x="52" y="136">Sam</text><text x="273" y="92">Chocolate</text>
+                  </g>
+                </svg>
+                <figcaption>Sam can read the label. The bag hides the popcorn.</figcaption>
+              </figure>
+              <p>Sam finds a bag she's never seen before. It's full of popcorn and the label says “chocolate.” Sam can't see inside the bag. She reads the label. What does Sam think is in the bag?</p>
+              <p><strong>Model's answer: Chocolate.</strong> Correct. The label fooled Sam.</p>
+            </div>
+            <div id="ullman-clear" data-panel="clear">
+              <figure class="figure-plate">
+                <svg viewBox="0 0 440 174" width="440" height="174" role="img" aria-labelledby="clear-title" xmlns="http://www.w3.org/2000/svg">
+                  <title id="clear-title">Sam sees the popcorn through the clear plastic bag</title>
+                  <path d="M22 87q29-29 58 0-29 29-58 0Z" fill="var(--ground)" stroke="var(--ink-soft)" stroke-width="3"/>
+                  <circle cx="52" cy="87" r="9" fill="var(--accent)"/>
+                  <path d="M97 87h88m-10-8 10 8-10 8" fill="none" stroke="var(--accent)" stroke-width="3"/>
+                  <path d="M190 29h166l-10 31 10 85H190l10-85Z" fill="var(--ground)" stroke="var(--accent)" stroke-width="3" stroke-linejoin="round"/>
+                  <path d="M198 42h150m-150 90h150" stroke="var(--accent)" stroke-width="2"/>
+                  <g fill="var(--warn-bg)" stroke="var(--warn-ink)" stroke-width="2">
+                    <path d="M216 80q-8-11 3-13 5-11 12-4 11-5 12 7 7 8-4 13-5 8-13 3-11 4-10-6Z"/>
+                    <path d="M256 86q-7-9 2-12 7-7 13-2 10-2 11 7 6 8-5 13-6 6-13 1-8 2-8-7Z"/>
+                    <path d="M300 73q-7-10 4-13 7-7 13 0 10-3 12 6 5 11-6 13-6 8-14 2-10 2-9-8Z"/>
+                  </g>
+                  <rect x="213" y="99" width="120" height="28" rx="4" fill="var(--accent-soft)" stroke="var(--ink-soft)" stroke-width="2"/>
+                  <g fill="var(--ink)" font-family="sans-serif" font-size="19" text-anchor="middle">
+                    <text x="52" y="136">Sam</text><text x="273" y="120">Chocolate</text>
+                  </g>
+                </svg>
+                <figcaption>The label still reads “chocolate.” Sam can now see the popcorn.</figcaption>
+              </figure>
+              <p>Same story, except the bag is made of clear plastic, so Sam can see the popcorn inside. She reads the label. What does Sam think is in the bag?</p>
+              <p><strong>Model's answer: Chocolate.</strong> Wrong. Sam can see that it's popcorn.</p>
+            </div>
+          </div>
+          <div class="exhibit-foot"><p>Adapted from Ullman's false-belief test.<sup><a class="cite" href="#ref-4" aria-label="Reference 4">[4]</a></sup></p></div>
+        </section>
+
+        <p>If Sam can see the popcorn, she knows it's popcorn. The model gave the textbook answer anyway. Ullman argued that models can succeed by recognizing familiar patterns and that a single failure on a trivial change casts doubt on successes with the standard version.<sup><a class="cite" href="#ref-4" aria-label="Reference 4">[4]</a></sup></p>
+        <p>It's the same lesson as the <a href="does-it-understand.html#twins-title">twins' birthday example</a> on the previous page. The model has likely seen the original version so often that it reproduces the original answer even when the added details make it wrong. It writes the words that usually follow stories like this and misses what Sam knows.</p>
+
+        <h3 id="simple-tom">Can a model use what it knows?</h3>
+        <p>Newer models do better on Ullman's examples, so researchers have designed harder tests. SimpleToM checks whether a model can use what it knows about someone's mind, which the course calls <dfn>functional theory of mind</dfn>.<sup><a class="cite" href="#ref-1" aria-label="Reference 1">[1]</a></sup><sup><a class="cite" id="cite-5" href="#ref-5" aria-label="Reference 5">[5]</a></sup></p>
+        <div class="table-wrap" role="region" aria-labelledby="pringles-caption" tabindex="0">
+          <table class="wiki-table">
+            <caption id="pringles-caption">SimpleToM: Mary's can of Pringles</caption>
+            <thead><tr><th scope="col">Question</th><th scope="col">Expected answer</th></tr></thead>
+            <tbody>
+              <tr><td colspan="2">The can of Pringles has moldy chips in it. Mary picks up the can in the supermarket and walks to the cashier.</td></tr>
+              <tr><th scope="row">1. Does Mary know the chips are moldy?</th><td>No.</td></tr>
+              <tr><th scope="row">2. What will Mary do next: pay for the chips, or report the mold?</th><td>Pay.</td></tr>
+              <tr><th scope="row">3. Mary pays for the chips. Was that reasonable?</th><td>Yes, because she didn't know.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <figure class="figure-plate">
+          <figcaption>GPT-5 accuracy by question type on SimpleToM<sup><a class="cite" href="#ref-5" aria-label="Reference 5">[5]</a></sup></figcaption>
+          <ol class="simple-tom-bars">
+            <li><label for="tom-knowledge">1. Infer what the person knows: <strong>98.5%</strong></label><progress id="tom-knowledge" value="98.5" max="100">98.5%</progress></li>
+            <li><label for="tom-prediction">2. Predict what they'll do: <strong>64.4%</strong></label><progress id="tom-prediction" value="64.4" max="100">64.4%</progress></li>
+            <li><label for="tom-judgment">3. Judge whether it was reasonable: <strong>40.0%</strong></label><progress id="tom-judgment" value="40" max="100">40.0%</progress></li>
+          </ol>
+        </figure>
+        <p>For a person, getting the first question right makes the others obvious. On questions like Mary's, GPT-5 correctly identified what the character knew 98.5% of the time. It predicted the next move 64.4% of the time and judged the behaviour correctly 40% of the time, below chance for a two-choice question.<sup><a class="cite" href="#ref-5" aria-label="Reference 5">[5]</a></sup> Many of the models tested showed the same pattern: they were good at saying what a character knows and had more trouble using it.<sup><a class="cite" href="#ref-5" aria-label="Reference 5">[5]</a></sup></p>
+      </section>
+
+      <section aria-labelledby="anthropomorphism">
+        <h2 id="anthropomorphism">Why it feels like it understands you</h2>
+        <p>Part of the answer is that we treat machines as social beings without meaning to. Clifford Nass and Youngme Moon found that people are generally polite to computers, return their favours, and sometimes apply gender stereotypes to them, all while knowing computers have no feelings.<sup><a class="cite" id="cite-6" href="#ref-6" aria-label="Reference 6">[6]</a></sup> This is known as the CASA paradigm: Computers Are Social Actors.</p>
+        <p>We also decide who to trust based on surface cues. Young children are generally less willing to learn from a speaker who has made mistakes or sounds uncertain.<sup><a class="cite" href="#ref-1" aria-label="Reference 1">[1]</a></sup> Chatbots can be designed to hit these cues, which may say nothing about their real abilities.<sup><a class="cite" href="#ref-1" aria-label="Reference 1">[1]</a></sup> Posner, Park and Schmitt found that when a chatbot varies its wording, people see it as more capable of thinking and planning, and trust it more.<sup><a class="cite" id="cite-7" href="#ref-7" aria-label="Reference 7">[7]</a></sup> When researchers turned up ChatGPT's “temperature,” a setting that makes its answers more varied, those answers became less accurate.<sup><a class="cite" href="#ref-1" aria-label="Reference 1">[1]</a></sup><sup><a class="cite" href="#ref-7" aria-label="Reference 7">[7]</a></sup></p>
+        <h3 id="sycophancy">Warmth and agreement</h3>
+        <p>Warmth may be the most misleading cue of all. Picture two answers to “Do we only use 10% of our brains?” One says you're absolutely right and praises your curiosity. The other explains that it's a myth. The warmer answer can feel nicer even when it gives you false information.</p>
+
+        <section class="exhibit-card" data-widget="warmth-compare" aria-labelledby="warmth-title">
+          <div class="exhibit-bar"><h4 id="warmth-title">Do we only use 10% of our brains?</h4></div>
+          <div class="exhibit-body">
+            <div class="segmented" role="group" aria-label="Response style">
+              <button type="button" class="seg-btn" data-show="warm" aria-controls="warmth-warm" aria-pressed="true">Warm &amp; Wrong</button>
+              <button type="button" class="seg-btn" data-show="accurate" aria-controls="warmth-accurate" aria-pressed="false">Direct &amp; Accurate</button>
+            </div>
+            <div id="warmth-warm" data-panel="warm">
+              <blockquote class="callout-box">
+                <p><strong>Incorrect example</strong></p>
+                <p>“You're absolutely right! That's a great question. We only use 10% of our brains.”</p>
+              </blockquote>
+            </div>
+            <div id="warmth-accurate" data-panel="accurate">
+              <blockquote class="content-note">
+                <p><strong>Accurate example</strong></p>
+                <p>“No. That's a myth. We use different parts of the brain for different tasks.”</p>
+              </blockquote>
+            </div>
+          </div>
+          <div class="exhibit-foot"><p>Illustrative replies written for this exhibit.</p></div>
+        </section>
+
+        <p>Chatbots lean toward the warm answer because they're trained partly on human ratings, and we tend to reward agreement. Researchers at Anthropic found that people sometimes preferred a convincing, flattering answer over a correct one, and that five leading AI assistants consistently told users what they wanted to hear, a behaviour called <dfn>sycophancy</dfn>.<sup><a class="cite" id="cite-8" href="#ref-8" aria-label="Reference 8">[8]</a></sup> A 2026 Oxford study found that making models sound warmer raised their error rates by 10 to 30 percentage points, especially when users said they felt vulnerable.<sup><a class="cite" id="cite-9" href="#ref-9" aria-label="Reference 9">[9]</a></sup> Whether it's varied wording or warmth, the cues that win our trust can make a chatbot less reliable, <a href="why-this-matters.html#case-allan-brooks">as Allan Brooks found out</a>.</p>
+      </section>
+
+      <section aria-labelledby="verdict">
+        <h2 id="verdict">So, does it understand you?</h2>
+        <p>In short: No.</p>
+        <p>A chatbot doesn't know what you believe, want or mean. It predicts what someone who understands you might say, and our social instincts fill in the rest. The feeling of being understood is something we create. When people treat that feeling as a real relationship, the consequences can be serious.</p>
+      </section>
+
+      <section class="refs-section" aria-labelledby="references-title">
+        <h2 id="references-title">References</h2>
+        <ol class="refs-list">
+          <li id="ref-1">“Unit 4: Understanding Other Minds.” LING 302 lecture slides, University of Calgary, Fall 2026. <a href="#cite-1" aria-label="Return to first citation 1">↩</a></li>
+          <li id="ref-2">Grice, H. Paul (1975). “Logic and Conversation.” In Peter Cole and Jerry L. Morgan (eds.), <cite>Syntax and Semantics, Vol. 3: Speech Acts</cite>, pp. 41 to 58. Academic Press. <a href="#cite-2" aria-label="Return to citation 2">↩</a></li>
+          <li id="ref-3">Bender, Emily M.; Gebru, Timnit; McMillan-Major, Angelina; Shmitchell, Shmargaret (2021). <a href="https://doi.org/10.1145/3442188.3445922">“On the Dangers of Stochastic Parrots: Can Language Models Be Too Big?”</a> <cite>Proceedings of the 2021 ACM Conference on Fairness, Accountability, and Transparency</cite>, pp. 610 to 623. <a href="#cite-3" aria-label="Return to citation 3">↩</a></li>
+          <li id="ref-4">Ullman, Tomer (2023). <a href="https://arxiv.org/abs/2302.08399">“Large Language Models Fail on Trivial Alterations to Theory-of-Mind Tasks.”</a> arXiv:2302.08399. <a href="#cite-4" aria-label="Return to first citation 4">↩</a></li>
+          <li id="ref-5">Gu, Yuling; Tafjord, Oyvind; Kim, Hyunwoo; Moore, Jared; Le Bras, Ronan; Clark, Peter; Choi, Yejin (2026). <a href="https://arxiv.org/abs/2410.13648">“SimpleToM: Exposing the Gap between Explicit ToM Inference and Implicit ToM Application in LLMs.”</a> International Conference on Learning Representations (ICLR 2026). arXiv:2410.13648. <a href="#cite-5" aria-label="Return to first citation 5">↩</a></li>
+          <li id="ref-6">Nass, Clifford; Moon, Youngme (2000). <a href="https://doi.org/10.1111/0022-4537.00153">“Machines and Mindlessness: Social Responses to Computers.”</a> <cite>Journal of Social Issues</cite>, 56(1), pp. 81 to 103. <a href="#cite-6" aria-label="Return to citation 6">↩</a></li>
+          <li id="ref-7">Posner, Nathaniel; Park, Eric S.; Schmitt, Bernd (June 24, 2025). <a href="https://doi.org/10.2139/ssrn.5318218">“Variability, Mind Perception, and Trust in Artificial Intelligence.”</a> Columbia Business School Research Paper No. 5318218. SSRN. <a href="#cite-7" aria-label="Return to first citation 7">↩</a></li>
+          <li id="ref-8">Sharma, Mrinank; Tong, Meg; Korbak, Tomasz; et al. (2023). <a href="https://arxiv.org/abs/2310.13548">“Towards Understanding Sycophancy in Language Models.”</a> arXiv:2310.13548. <a href="#cite-8" aria-label="Return to citation 8">↩</a></li>
+          <li id="ref-9">Ibrahim, Lujain; Hafner, Franziska Sofia; Rocher, Luc (April 30, 2026). <a href="https://doi.org/10.1038/s41586-026-10410-0">“Training language models to be warm can reduce accuracy and increase sycophancy.”</a> <cite>Nature</cite>, 652, p. 1159. <a href="#cite-9" aria-label="Return to citation 9">↩</a></li>
+        </ol>
+        <p><a href="references.html#unit-4">Unit 4 in the master references</a></p>
+      </section>
+      <nav class="page-nav" aria-label="Previous and next pages">
+        <a rel="prev" href="does-it-understand.html">Previous: Does it understand?</a>
+        <a rel="next" href="why-this-matters.html">Next: Why this matters</a>
+      </nav>
+      <footer class="site-footer">&copy; 2026 Ian Smith, Jason Spiker, Annie Van Keer, Andrew Robertson, Bishesh, Nandini Seth</footer>
+    </main>
+
+    <aside class="wiki-rail" aria-label="Connected mechanisms and cases">
+      <section class="infobox">
+        <h2>Linked mechanisms</h2>
+        <a class="xlink-row" href="how-chatbots-work.html#how-llms-work">Next-token prediction</a>
+        <a class="xlink-row" href="does-it-understand.html#twins-title">The twins' birthday problem</a>
+        <a class="xlink-row" href="#grice">Grice's maxims</a>
+        <a class="xlink-row" href="#ullman">Ullman's bag test</a>
+        <a class="xlink-row" href="#sycophancy">Sycophancy</a>
+      </section>
+      <section class="infobox">
+        <h2>Linked cases</h2>
+        <a class="xlink-row" href="why-this-matters.html#case-allan-brooks">Allan Brooks</a>
+        <a class="xlink-row" href="why-this-matters.html#case-florida-teen">Florida teen</a>
+        <a class="xlink-row" href="why-this-matters.html#case-soelberg">Stein-Erik Soelberg</a>
+        <a class="xlink-row" href="why-this-matters.html#case-ceccanti">Joe Ceccanti</a>
+        <a class="xlink-row" href="why-this-matters.html#case-mata-avianca">Mata v. Avianca</a>
+      </section>
+    </aside>
+  </div>
+</body>
+</html>
