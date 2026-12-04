@@ -1,0 +1,718 @@
+/* Build a reply one word at a time exhibit styles
+ * Uses Direction A/C storm inset tokens from redesign.css.
+ * Keeps CSS surfaces flat, >= 44px touch targets, >= 4.5:1 text, >= 3:1 marks.
+ */
+
+.storm-exhibit {
+  --storm-bg: #22261C;
+  --storm-surface: #2C3225;
+  --storm-surface-hover: #363E2E;
+  --storm-ink: #F4EDDF;
+  --storm-muted: #C4CCB8;
+  --storm-accent: #96CCA6;
+  --storm-accent-hover: #B2DEC0;
+  --storm-line: #78826E;
+  --storm-line-soft: #545C4C;
+
+  background-color: var(--storm-bg);
+  color: var(--storm-ink);
+  border: 1.5px solid var(--storm-line);
+  border-radius: var(--radius-md, 6px);
+  padding: var(--space-4, 1rem);
+  font-family: var(--sans, "Schibsted Grotesk", system-ui, sans-serif);
+}
+
+@media (min-width: 768px) {
+  .storm-exhibit {
+    padding: var(--space-5, 1.5rem);
+  }
+}
+
+.storm-exhibit :focus-visible {
+  outline: 3px solid var(--storm-accent);
+  outline-offset: 3px;
+}
+
+.storm-exhibit h2,
+.storm-exhibit h3,
+.storm-exhibit h4 {
+  color: var(--storm-ink);
+  font-family: var(--sans, "Schibsted Grotesk", system-ui, sans-serif);
+  margin-top: 0;
+}
+
+.storm-exhibit a {
+  color: var(--storm-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.storm-exhibit a:hover {
+  color: var(--storm-accent-hover);
+}
+
+.storm-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2, 0.5rem) var(--space-4, 1rem);
+  padding-bottom: var(--space-3, 0.75rem);
+  border-bottom: 1px solid var(--storm-line-soft);
+  margin-bottom: var(--space-4, 1rem);
+}
+
+.storm-header-main {
+  display: grid;
+  gap: var(--space-1, 0.25rem);
+}
+
+.storm-kicker {
+  margin: 0;
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--storm-accent);
+}
+
+.storm-title {
+  margin: 0;
+  font-size: clamp(1.375rem, 2.2vw, 1.85rem);
+  font-weight: 760;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.storm-header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2, 0.5rem);
+}
+
+.storm-quick-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2, 0.5rem) var(--space-3, 0.75rem);
+  margin-bottom: var(--space-4, 1rem);
+}
+
+/* Shipped hidden until the exhibit script binds handlers and reveals them */
+.storm-quick-bar[hidden] {
+  display: none;
+}
+
+.storm-link-action {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  padding: 0.5rem 0.9rem;
+  border: 1.5px solid var(--storm-line);
+  border-radius: var(--radius-sm, 4px);
+  background-color: var(--storm-surface);
+  color: var(--storm-ink);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  text-decoration: none;
+}
+
+.storm-exhibit a.storm-link-action {
+  color: var(--storm-ink);
+  text-decoration: none;
+}
+
+.storm-exhibit a.storm-link-action:hover {
+  background-color: var(--storm-surface-hover);
+  border-color: var(--storm-accent);
+  color: var(--storm-ink);
+}
+
+.storm-exhibit .storm-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-block-size: 44px;
+  min-inline-size: 44px;
+  padding: 0.5rem 0.95rem;
+  border: 1.5px solid var(--storm-line);
+  border-radius: var(--radius-sm, 4px);
+  background-color: var(--storm-surface);
+  color: var(--storm-ink);
+  font-family: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.25;
+  cursor: pointer;
+  transition: background-color var(--motion-fast, 150ms) var(--motion-ease, ease),
+    border-color var(--motion-fast, 150ms) var(--motion-ease, ease),
+    color var(--motion-fast, 150ms) var(--motion-ease, ease);
+}
+
+.storm-exhibit .storm-btn:hover:not(:disabled) {
+  background-color: var(--storm-surface-hover);
+  border-color: var(--storm-accent);
+}
+
+.storm-exhibit .storm-btn:active:not(:disabled) {
+  background-color: var(--storm-accent);
+  border-color: var(--storm-accent);
+  color: var(--storm-bg);
+}
+
+.storm-exhibit .storm-btn[aria-pressed="true"] {
+  background-color: var(--storm-accent);
+  border-color: var(--storm-accent);
+  color: var(--storm-bg);
+}
+
+.storm-exhibit .storm-btn--primary {
+  background-color: var(--storm-accent);
+  border-color: var(--storm-accent);
+  color: var(--storm-bg);
+  font-weight: 700;
+}
+
+.storm-exhibit .storm-btn--primary:hover:not(:disabled) {
+  background-color: var(--storm-accent-hover);
+  border-color: var(--storm-accent-hover);
+  color: var(--storm-bg);
+}
+
+.storm-btn:disabled {
+  opacity: 0.52;
+  cursor: not-allowed;
+}
+
+/* Stage plot: shared coordinate container for WebGL + SVG + drifting fragments */
+.storm-stage-wrap {
+  display: grid;
+  gap: var(--space-2, 0.5rem);
+  margin-bottom: var(--space-3, 0.75rem);
+}
+
+.storm-reading-cue {
+  margin: 0;
+  font-size: 1rem;
+  color: var(--storm-muted);
+}
+
+.storm-plot {
+  position: relative;
+  inline-size: 100%;
+  aspect-ratio: 350 / 260;
+  background-color: var(--storm-bg);
+  border: 1.5px solid var(--storm-line-soft);
+  border-radius: var(--radius-sm, 4px);
+  overflow: hidden;
+}
+
+@media (min-width: 768px) {
+  .storm-plot {
+    aspect-ratio: 960 / 440;
+  }
+}
+
+.storm-plot canvas,
+.storm-plot svg {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  display: block;
+}
+
+.storm-plot canvas {
+  visibility: hidden;
+  z-index: 1;
+}
+
+.storm-fragments {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.storm-fragment {
+  position: absolute;
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 0.75rem;
+  color: var(--storm-muted);
+  opacity: 0;
+  animation: storm-drift var(--dur, 9s) linear var(--delay, 0s) infinite;
+}
+
+@keyframes storm-drift {
+  0% {
+    opacity: 0;
+    transform: translate3d(-10px, 0, 0);
+  }
+  20% {
+    opacity: 0.24;
+  }
+  80% {
+    opacity: 0.22;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(18px, 0, 0);
+  }
+}
+
+.storm-exhibit.is-paused .storm-fragment {
+  animation-play-state: paused;
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .storm-fragment {
+    animation: none;
+    display: none;
+  }
+  .storm-btn {
+    transition: none;
+  }
+}
+
+.storm-svg {
+  z-index: 3;
+}
+
+.storm-svg .storm-node {
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.storm-svg .storm-node-box {
+  transition: fill var(--motion-fast, 150ms) var(--motion-ease, ease), stroke var(--motion-fast, 150ms) var(--motion-ease, ease);
+}
+
+.storm-svg .storm-node:hover .storm-node-box {
+  fill: var(--storm-surface-hover);
+  stroke: var(--storm-accent-hover);
+}
+
+.storm-svg .storm-node:focus {
+  outline: none;
+}
+
+.storm-svg .storm-node:focus-visible .storm-node-box {
+  stroke: var(--storm-accent-hover);
+  stroke-width: 4;
+}
+
+/* SVG diagram classes */
+.storm-col-guide {
+  stroke: var(--storm-line-soft);
+  stroke-width: 1;
+  stroke-dasharray: 3 4;
+}
+
+.storm-edge {
+  fill: none;
+  stroke: var(--storm-line-soft);
+  stroke-width: 1.5;
+  transition: stroke var(--motion-fast, 150ms) ease, stroke-width var(--motion-base, 220ms) ease;
+}
+
+.storm-edge--batch {
+  fill: none;
+  stroke: var(--storm-accent);
+  stroke-linecap: round;
+  opacity: 0.72;
+  transition: stroke-width 280ms var(--motion-ease, ease), opacity 280ms var(--motion-ease, ease);
+}
+
+.storm-edge--active {
+  fill: none;
+  stroke: var(--storm-accent);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.storm-node-box {
+  fill: var(--storm-surface);
+  stroke: var(--storm-line);
+  stroke-width: 1.5;
+}
+
+.storm-node--current .storm-node-box {
+  stroke: var(--storm-accent);
+  stroke-width: 2;
+}
+
+.storm-node--chosen .storm-node-box,
+.storm-node--prefix .storm-node-box {
+  fill: var(--storm-surface-hover);
+  stroke: var(--storm-accent);
+  stroke-width: 2.5;
+}
+
+.storm-node--unchosen .storm-node-box {
+  fill: var(--storm-bg);
+  stroke: var(--storm-line-soft);
+}
+
+.storm-node-label {
+  fill: var(--storm-ink);
+  font-family: var(--sans, "Schibsted Grotesk", system-ui, sans-serif);
+  font-size: 16.5px;
+  font-weight: 600;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+.storm-node-sub {
+  fill: var(--storm-muted);
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 16px;
+  font-weight: 600;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+.storm-node--chosen .storm-node-sub {
+  fill: var(--storm-accent);
+}
+
+/* Active walkthrough step emphasis on the chart */
+.storm-exhibit[data-walkthrough-step="0"] .storm-node--prefix .storm-node-box {
+  stroke: var(--storm-accent-hover);
+  stroke-width: 3.5;
+}
+
+.storm-exhibit[data-walkthrough-step="1"] .storm-col-guide {
+  stroke: var(--storm-accent);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 3;
+}
+
+.storm-exhibit[data-walkthrough-step="2"] .storm-node--current .storm-node-box {
+  stroke: var(--storm-accent-hover);
+  stroke-width: 3;
+}
+
+.storm-exhibit[data-walkthrough-step="2"] .storm-node--current .storm-node-sub {
+  fill: var(--storm-accent);
+}
+
+.storm-exhibit[data-walkthrough-step="3"] .storm-edge--active,
+.storm-exhibit[data-walkthrough-step="3"] .storm-node--chosen .storm-node-box {
+  stroke: var(--storm-accent-hover);
+  stroke-width: 3.5;
+}
+
+.storm-exhibit[data-walkthrough-step="4"] .storm-edge {
+  stroke: var(--storm-line);
+  stroke-width: 2;
+}
+
+.storm-exhibit[data-walkthrough-step="4"] .storm-node--unchosen .storm-node-box {
+  stroke: var(--storm-line);
+  stroke-width: 2;
+}
+
+/* Readout row: Current reply + Next word odds side by side on desktop */
+.storm-readout-row {
+  display: grid;
+  gap: var(--space-3, 0.75rem);
+  margin-bottom: var(--space-4, 1rem);
+}
+
+@media (min-width: 768px) {
+  .storm-readout-row {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    align-items: stretch;
+  }
+}
+
+/* Reply readout & status */
+.storm-reply-panel {
+  display: grid;
+  gap: var(--space-1, 0.25rem);
+  align-content: start;
+  padding: var(--space-3, 0.75rem) var(--space-4, 1rem);
+  background-color: var(--storm-surface);
+  border: 1.5px solid var(--storm-line);
+  border-radius: var(--radius-sm, 4px);
+}
+
+.storm-reply-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-2, 0.5rem);
+  font-size: 0.875rem;
+  color: var(--storm-muted);
+}
+
+.storm-reply-text {
+  margin: 0;
+  font-family: var(--serif, Georgia, serif);
+  font-size: 1.25rem;
+  line-height: 1.4;
+  color: var(--storm-ink);
+}
+
+.storm-status {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--storm-muted);
+}
+
+/* Controls panel: 2x2 grid on desktop, 1 column on phone */
+.storm-controls-grid {
+  display: grid;
+  gap: var(--space-4, 1rem);
+  padding-top: var(--space-4, 1rem);
+  border-top: 1px solid var(--storm-line-soft);
+}
+
+.storm-controls-grid[hidden] {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .storm-controls-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: var(--space-4, 1rem) var(--space-5, 1.5rem);
+  }
+}
+
+.storm-control-row {
+  display: grid;
+  gap: var(--space-2, 0.5rem);
+  align-content: start;
+}
+
+.storm-control-label {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--storm-muted);
+}
+
+.storm-btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2, 0.5rem);
+  align-items: center;
+}
+
+.storm-candidates {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2, 0.5rem);
+}
+
+.storm-candidate-btn {
+  justify-content: space-between;
+  gap: var(--space-3, 0.75rem);
+  font-family: var(--mono, ui-monospace, monospace);
+}
+
+.storm-candidate-pct {
+  color: var(--storm-accent);
+  font-weight: 700;
+}
+
+.storm-btn[aria-pressed="true"] .storm-candidate-pct {
+  color: var(--storm-bg);
+}
+
+.storm-batch-panel {
+  grid-column: 1 / -1;
+  padding: var(--space-3, 0.75rem) var(--space-4, 1rem);
+  background-color: var(--storm-surface);
+  border: 1.5px solid var(--storm-line-soft);
+  border-radius: var(--radius-sm, 4px);
+}
+
+.storm-batch-panel[hidden] {
+  display: none;
+}
+
+.storm-batch-list {
+  list-style: none;
+  margin: var(--space-2, 0.5rem) 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2, 0.5rem) var(--space-4, 1rem);
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.storm-end-note {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--storm-accent);
+}
+
+.storm-end-note[hidden] {
+  display: none;
+}
+
+/* Mobile odds list & trail */
+.storm-odds-panel {
+  padding: var(--space-3, 0.75rem);
+  background-color: var(--storm-surface);
+  border: 1.5px solid var(--storm-line-soft);
+  border-radius: var(--radius-sm, 4px);
+}
+
+.storm-odds-list {
+  list-style: none;
+  margin: var(--space-2, 0.5rem) 0 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-1, 0.25rem);
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.storm-odds-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-2, 0.5rem);
+}
+
+/* Notes and verified claim placements */
+.storm-notes {
+  display: grid;
+  gap: var(--space-2, 0.5rem);
+  padding-top: var(--space-3, 0.75rem);
+  border-top: 1px solid var(--storm-line-soft);
+  font-size: 0.9375rem;
+  color: var(--storm-muted);
+}
+
+.storm-notes p {
+  margin: 0;
+}
+
+/* Compact walkthrough card above the chart */
+.storm-walkthrough {
+  padding: var(--space-3, 0.75rem) var(--space-4, 1rem);
+  margin-bottom: var(--space-4, 1rem);
+  background-color: var(--storm-surface);
+  border: 1.5px solid var(--storm-line-soft);
+  border-radius: var(--radius-sm, 4px);
+}
+
+.storm-walkthrough-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2, 0.5rem);
+  margin-bottom: var(--space-2, 0.5rem);
+}
+
+.storm-walkthrough-head h3 {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--storm-muted);
+}
+
+.storm-walkthrough-progress {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2, 0.5rem);
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--storm-muted);
+}
+
+.storm-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.storm-dot {
+  inline-size: 8px;
+  block-size: 8px;
+  border-radius: 50%;
+  background-color: var(--storm-line-soft);
+}
+
+.storm-dot[data-active="true"] {
+  background-color: var(--storm-accent);
+}
+
+.storm-walkthrough-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-3, 0.75rem);
+}
+
+.storm-step-card h4 {
+  font-size: 1.0625rem;
+  margin: 0 0 var(--space-1, 0.25rem);
+  color: var(--storm-ink);
+}
+
+.storm-step-card p {
+  margin: 0;
+  color: var(--storm-muted);
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.storm-step-card[hidden] {
+  display: none;
+}
+
+.storm-walkthrough-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2, 0.5rem) var(--space-3, 0.75rem);
+  margin-top: var(--space-3, 0.75rem);
+}
+
+.storm-walkthrough-actions[hidden] {
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .storm-walkthrough-actions .storm-link-action {
+    margin-inline-start: auto;
+  }
+}
+
+/* Legacy disclosure wrapper */
+details[data-legacy-storm] {
+  margin-top: var(--space-5, 1.5rem);
+  border: 1.5px solid var(--rule-strong, #6E6A5C);
+  border-radius: var(--radius-md, 6px);
+  background-color: var(--paper-inset, #ECE3D0);
+  padding: var(--space-3, 0.75rem) var(--space-4, 1rem);
+}
+
+details[data-legacy-storm] > summary {
+  min-block-size: 44px;
+  display: flex;
+  align-items: center;
+  font-family: var(--sans, "Schibsted Grotesk", system-ui, sans-serif);
+  font-weight: 700;
+  color: var(--ink, #22261C);
+  cursor: pointer;
+}
+
+details[data-legacy-storm][open] > summary {
+  margin-bottom: var(--space-3, 0.75rem);
+}

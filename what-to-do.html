@@ -5,32 +5,37 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>What to do? | LING 302 Wiki</title>
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/redesign.css">
+  <script src="js/site-nav.js" defer></script>
   <script src="js/wiki.js" defer></script>
 </head>
-<body>
+<body class="site-redesign layout-list">
   <a class="skip-link" href="#main-content">Skip to main content</a>
-  <div class="wiki-shell">
-    <header class="mobile-bar">
-      <a class="site-brand" href="index.html">LING 302 Wiki</a>
-      <button type="button" id="nav-toggle" aria-expanded="false">Menu</button>
+  <div class="site-shell" data-site-shell>
+    <header class="site-index" aria-label="Wiki navigation">
+      <div class="site-brand-row">
+        <a class="site-brand" href="index.html">LING 302 Wiki</a>
+        <button type="button" data-menu-toggle aria-expanded="false" aria-controls="site-menu">Menu</button>
+      </div>
+      <div id="site-menu">
+        <nav aria-label="Wiki pages">
+          <ul class="nav-list">
+            <li><span class="nav-num" aria-hidden="true">01</span><a href="index.html">Home</a></li>
+            <li><span class="nav-num" aria-hidden="true">02</span><a href="how-chatbots-work.html">How do chatbots work?</a></li>
+            <li><span class="nav-num" aria-hidden="true">03</span><a href="does-it-understand.html">Does it understand?</a></li>
+            <li><span class="nav-num" aria-hidden="true">04</span><a href="does-it-understand-you.html">Does it understand you?</a></li>
+            <li><span class="nav-num" aria-hidden="true">05</span><a href="why-this-matters.html">Why this matters</a></li>
+            <li><span class="nav-num" aria-hidden="true">06</span><a href="what-to-do.html" aria-current="page">What to do?</a></li>
+            <li><span class="nav-num" aria-hidden="true">07</span><a href="references.html">References</a></li>
+          </ul>
+        </nav>
+        <div class="index-foot">
+          <a class="support-link-pill" href="what-to-do.html">Find support</a>
+        </div>
+      </div>
     </header>
-    <aside class="wiki-sidebar" aria-label="Wiki navigation">
-      <a class="site-brand" href="index.html">LING 302 Wiki</a>
-      <nav aria-label="Wiki pages">
-        <ul class="nav-list">
-          <li><a href="index.html">Home</a></li>
-          <li><a href="how-chatbots-work.html">How do chatbots work?</a></li>
-          <li><a href="does-it-understand.html">Does it understand?</a></li>
-          <li><a href="does-it-understand-you.html">Does it understand you?</a></li>
-          <li><a href="why-this-matters.html">Why this matters</a></li>
-          <li><a href="what-to-do.html" aria-current="page">What to do?</a></li>
-          <li><a href="references.html">References</a></li>
-        </ul>
-      </nav>
-      <div class="sidebar-foot"><a class="help-pin" href="what-to-do.html">Find support</a></div>
-    </aside>
 
-    <main id="main-content" class="wiki-main" tabindex="-1">
+    <main id="main-content" class="site-main" tabindex="-1">
       <h1>What to do?</h1>
       <p class="lead">AI chatbots can feel like friends, confidants, or even romantic partners. For some people, these interactions can become difficult to control and begin interfering with everyday life, relationships, school, or work.</p>
 
@@ -164,31 +169,32 @@
         </ol>
         <p><a href="references.html#help-resources">Help resources in the master references</a></p>
       </section>
+      <aside class="related-links" aria-label="Connected mechanisms and cases">
+        <section class="infobox" aria-labelledby="mechanisms-title">
+          <h2 id="mechanisms-title">Linked mechanisms</h2>
+          <a class="xlink-row" href="how-chatbots-work.html#how-llms-work">Next-token prediction</a>
+          <a class="xlink-row" href="does-it-understand.html#twins-title">The twins' birthday problem</a>
+          <a class="xlink-row" href="does-it-understand-you.html#grice">Grice's maxims</a>
+          <a class="xlink-row" href="does-it-understand-you.html#ullman">Ullman's bag test</a>
+          <a class="xlink-row" href="does-it-understand-you.html#sycophancy">Sycophancy</a>
+        </section>
+        <section class="infobox" aria-labelledby="cases-title">
+          <h2 id="cases-title">Linked cases</h2>
+          <a class="xlink-row" href="why-this-matters.html#case-allan-brooks">Allan Brooks</a>
+          <a class="xlink-row" href="why-this-matters.html#case-florida-teen">Florida teen</a>
+          <a class="xlink-row" href="why-this-matters.html#case-soelberg">Stein-Erik Soelberg</a>
+          <a class="xlink-row" href="why-this-matters.html#case-ceccanti">Joe Ceccanti</a>
+          <a class="xlink-row" href="why-this-matters.html#case-mata-avianca">Mata v. Avianca</a>
+        </section>
+      </aside>
+
       <nav class="page-nav" aria-label="Previous and next pages">
         <a rel="prev" href="why-this-matters.html">Previous: Why this matters</a>
         <a rel="next" href="references.html">Next: References</a>
       </nav>
+
       <footer class="site-footer">&copy; 2026 Ian Smith, Jason Spiker, Annie Van Keer, Andrew Robertson, Bishesh, Nandini Seth</footer>
     </main>
-
-    <aside class="wiki-rail" aria-label="Connected mechanisms and cases">
-      <section class="infobox">
-        <h2>Linked mechanisms</h2>
-        <a class="xlink-row" href="how-chatbots-work.html#how-llms-work">Next-token prediction</a>
-        <a class="xlink-row" href="does-it-understand.html#twins-title">The twins' birthday problem</a>
-        <a class="xlink-row" href="does-it-understand-you.html#grice">Grice's maxims</a>
-        <a class="xlink-row" href="does-it-understand-you.html#ullman">Ullman's bag test</a>
-        <a class="xlink-row" href="does-it-understand-you.html#sycophancy">Sycophancy</a>
-      </section>
-      <section class="infobox">
-        <h2>Linked cases</h2>
-        <a class="xlink-row" href="why-this-matters.html#case-allan-brooks">Allan Brooks</a>
-        <a class="xlink-row" href="why-this-matters.html#case-florida-teen">Florida teen</a>
-        <a class="xlink-row" href="why-this-matters.html#case-soelberg">Stein-Erik Soelberg</a>
-        <a class="xlink-row" href="why-this-matters.html#case-ceccanti">Joe Ceccanti</a>
-        <a class="xlink-row" href="why-this-matters.html#case-mata-avianca">Mata v. Avianca</a>
-      </section>
-    </aside>
   </div>
 </body>
 </html>

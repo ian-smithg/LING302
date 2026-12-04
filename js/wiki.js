@@ -42,62 +42,6 @@
     return node;
   };
 
-  function initNav() {
-    const toggle = document.querySelector('#nav-toggle');
-    const sidebar = document.querySelector('.wiki-sidebar');
-    if (!toggle || !sidebar) return;
-
-    const mobile = matchMedia('(max-width: 960px)');
-    const bar = toggle.closest('.mobile-bar');
-    const activeLink = sidebar.querySelector('[aria-current="page"]') || sidebar.querySelector('a[href]');
-    sidebar.id ||= 'wiki-sidebar';
-    toggle.setAttribute('aria-controls', sidebar.id);
-    sidebar.classList.add('is-enhanced');
-
-    function position() {
-      if (bar && mobile.matches) sidebar.style.setProperty('--drawer-top', `${Math.max(0, bar.getBoundingClientRect().bottom)}px`);
-    }
-
-    function setOpen(open, returnFocus = false) {
-      sidebar.classList.toggle('is-open', open);
-      toggle.setAttribute('aria-expanded', String(open));
-      if (open) {
-        position();
-        activeLink?.focus();
-      } else if (returnFocus) toggle.focus();
-    }
-
-    setOpen(false);
-    toggle.addEventListener('click', () => setOpen(mobile.matches && !sidebar.classList.contains('is-open')));
-    mobile.addEventListener('change', () => {
-      const focus = document.activeElement;
-      setOpen(false, mobile.matches && sidebar.contains(focus));
-      if (!mobile.matches && focus === toggle) activeLink?.focus();
-    });
-    window.addEventListener('resize', position);
-    if (bar && 'ResizeObserver' in window) new ResizeObserver(position).observe(bar);
-    document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape' && !event.defaultPrevented && sidebar.classList.contains('is-open')) {
-        event.preventDefault();
-        setOpen(false, true);
-      }
-    });
-    document.addEventListener('click', (event) => {
-      if (!sidebar.classList.contains('is-open') || toggle.contains(event.target)) return;
-      if (!sidebar.contains(event.target)) setOpen(false, sidebar.contains(document.activeElement));
-    });
-    document.addEventListener('focusin', (event) => {
-      if (sidebar.classList.contains('is-open') && !toggle.contains(event.target) && !sidebar.contains(event.target)) setOpen(false);
-    });
-    sidebar.addEventListener('click', (event) => {
-      const link = event.target.closest('a[href]');
-      if (!link || !sidebar.classList.contains('is-open') || event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
-      const destination = new URL(link.href, document.baseURI);
-      const samePage = destination.origin === location.origin && destination.pathname === location.pathname && destination.search === location.search;
-      setOpen(false, samePage && !destination.hash);
-    });
-  }
-
   function predictionList(list, predictions, selected, choose) {
     list.classList.add('storm-predictions');
     list.replaceChildren(...predictions.map(([word, percentage], index) => {
@@ -140,7 +84,7 @@
     const body = root.querySelector('.exhibit-body') || root;
     const ui = part(root, '.storm-interface', body, () => make('div', 'storm-interface'));
     const prompts = promptButtons(root, ui);
-    const toggle = document.getElementById('toggle-storm-btn') || ui.appendChild(button('btn btn-primary', 'Show the storm'));
+    const toggle = document.getElementById('toggle-storm-btn') || ui.appendChild(button('btn btn-primary', 'Break it into tokens'));
     const stage = part(root, '.storm-stage', ui, () => make('div', 'storm-stage'));
     const sentence = part(root, '[data-storm-sentence], .storm-sentence, #storm-sentence', stage, () => make('p', 'storm-sentence'));
     const tokens = part(root, '[data-storm-tokens], .storm-tokens, #storm-tokens', stage, () => make('div', 'storm-tokens'));
@@ -172,8 +116,12 @@
 
     function updateSentence() {
       const words = currentWords();
-      sentence.textContent = words.join(' ');
-      rewrite.textContent = `Current reply: ${sentence.textContent}`;
+      const { slot } = examples[active];
+      sentence.replaceChildren(...words.flatMap((word, index) => {
+        const piece = showing && index === slot ? make('span', 'storm-slot-word', word) : document.createTextNode(word);
+        return index ? [document.createTextNode(' '), piece] : [piece];
+      }));
+      rewrite.textContent = `Current reply: ${words.join(' ')}`;
       if (tokenButton) {
         const token = words[examples[active].slot];
         tokenButton.textContent = token;
@@ -199,12 +147,13 @@
         } else token.setAttribute('aria-hidden', 'true');
         return token;
       }));
-      scatter.replaceChildren(...Array.from(currentWords().join('').replace(/[^A-Za-z]/g, '')).slice(0, 30).map((letter, index) => {
-        const glyph = make('span', 'storm-glyph', letter);
-        glyph.style.setProperty('--x', `${3 + (index * 37 % 91)}%`);
-        glyph.style.setProperty('--y', `${4 + (index * 11 % 24)}%`);
-        glyph.style.setProperty('--delay', `${index % 9 * 24}ms`);
-        glyph.style.setProperty('--drift', `${index % 2 ? -18 : 18}px`);
+      const letters = Array.from(currentWords().join('').replace(/[^A-Za-z]/g, ''));
+      scatter.replaceChildren(...Array.from({ length: 36 }, (_, index) => {
+        const glyph = make('span', 'storm-glyph', letters[index * 7 % letters.length]);
+        glyph.style.setProperty('--x', `${2 + (index * 37 % 96)}%`);
+        glyph.style.setProperty('--delay', `${-(index * 613 % 7000)}ms`);
+        glyph.style.setProperty('--dur', `${5200 + (index * 389 % 3600)}ms`);
+        glyph.style.setProperty('--size', `${0.8 + (index * 5 % 7) / 10}rem`);
         return glyph;
       }));
       predictionList(list, predictions, selections[active], choose);
@@ -213,11 +162,10 @@
     function render(message = '') {
       prompts.forEach((prompt, index) => press(prompt, index === active));
       root.classList.toggle('is-storming', showing);
-      sentence.hidden = showing;
       tokens.hidden = !showing;
       scatter.hidden = !showing;
       details.hidden = !showing;
-      toggle.textContent = showing ? 'Restore the sentence' : 'Show the storm';
+      toggle.textContent = showing ? 'Put the reply back together' : 'Break it into tokens';
       toggle.setAttribute('aria-expanded', String(showing));
       if (showing) renderStorm();
       else {
@@ -394,9 +342,9 @@
     const controls = [...root.querySelectorAll('button[data-filter]')];
     const select = root.querySelector('select[data-filter]');
     const listId = root.dataset.items;
-    const scope = (listId && document.getElementById(listId.replace(/^#/, ''))) || root.closest('.wiki-main') || root.parentElement;
+    const scope = listId ? document.getElementById(listId.replace(/^#/, '')) : (root.closest('.site-main, main') || root.parentElement);
     const itemSelector = isResource ? '.resource-card, [data-resource-item]' : '.case-card, [data-case-item]';
-    const items = [...scope.querySelectorAll(itemSelector)];
+    const items = scope ? [...scope.querySelectorAll(itemSelector)] : [];
     if ((!controls.length && !select) || !items.length) return;
     const live = status(root);
     const empty = root.querySelector('[data-empty]');
@@ -472,7 +420,6 @@
   }
 
   function init() {
-    initNav();
     initGlossary();
     document.querySelectorAll('#storm-exhibit').forEach(initStorm);
     document.querySelectorAll('[data-widget="next-word"]').forEach(initNextWord);

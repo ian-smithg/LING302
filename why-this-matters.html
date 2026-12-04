@@ -5,32 +5,37 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Why this matters | LING 302 Wiki</title>
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/redesign.css">
+  <script src="js/site-nav.js" defer></script>
   <script src="js/wiki.js" defer></script>
 </head>
-<body>
+<body class="site-redesign layout-list tone-cases">
   <a class="skip-link" href="#main-content">Skip to main content</a>
-  <div class="wiki-shell">
-    <header class="mobile-bar">
-      <a class="site-brand" href="index.html">LING 302 Wiki</a>
-      <button type="button" id="nav-toggle" aria-expanded="false">Menu</button>
+  <div class="site-shell" data-site-shell>
+    <header class="site-index" aria-label="Wiki navigation">
+      <div class="site-brand-row">
+        <a class="site-brand" href="index.html">LING 302 Wiki</a>
+        <button type="button" data-menu-toggle aria-expanded="false" aria-controls="site-menu">Menu</button>
+      </div>
+      <div id="site-menu">
+        <nav aria-label="Wiki pages">
+          <ul class="nav-list">
+            <li><span class="nav-num" aria-hidden="true">01</span><a href="index.html">Home</a></li>
+            <li><span class="nav-num" aria-hidden="true">02</span><a href="how-chatbots-work.html">How do chatbots work?</a></li>
+            <li><span class="nav-num" aria-hidden="true">03</span><a href="does-it-understand.html">Does it understand?</a></li>
+            <li><span class="nav-num" aria-hidden="true">04</span><a href="does-it-understand-you.html">Does it understand you?</a></li>
+            <li><span class="nav-num" aria-hidden="true">05</span><a href="why-this-matters.html" aria-current="page">Why this matters</a></li>
+            <li><span class="nav-num" aria-hidden="true">06</span><a href="what-to-do.html">What to do?</a></li>
+            <li><span class="nav-num" aria-hidden="true">07</span><a href="references.html">References</a></li>
+          </ul>
+        </nav>
+        <div class="index-foot">
+          <a class="support-link-pill" href="what-to-do.html">Find support</a>
+        </div>
+      </div>
     </header>
-    <aside class="wiki-sidebar" aria-label="Wiki navigation">
-      <a class="site-brand" href="index.html">LING 302 Wiki</a>
-      <nav aria-label="Wiki pages">
-        <ul class="nav-list">
-          <li><a href="index.html">Home</a></li>
-          <li><a href="how-chatbots-work.html">How do chatbots work?</a></li>
-          <li><a href="does-it-understand.html">Does it understand?</a></li>
-          <li><a href="does-it-understand-you.html">Does it understand you?</a></li>
-          <li><a href="why-this-matters.html" aria-current="page">Why this matters</a></li>
-          <li><a href="what-to-do.html">What to do?</a></li>
-          <li><a href="references.html">References</a></li>
-        </ul>
-      </nav>
-      <div class="sidebar-foot"><a class="help-pin" href="what-to-do.html">Find support</a></div>
-    </aside>
 
-    <main id="main-content" class="wiki-main" tabindex="-1">
+    <main id="main-content" class="site-main" tabindex="-1">
       <h1>Why this matters</h1>
       <aside class="content-note" aria-label="Content note">
         <p>This page discusses suicide, mental health crises, and a murder-suicide. You can go straight to <a href="what-to-do.html">Canadian and Alberta support resources</a>.</p>
@@ -115,6 +120,10 @@
             <p>Fabricated precedents can harm institutions. In a landmark case, the consequences of relying on an invented precedent could be significant.<sup><a class="cite" href="#ref-5" aria-label="Reference 5">[5]</a></sup></p>
           </article>
         </div>
+
+        <div class="support-panel" aria-label="Support resources">
+          <a class="support-cta" href="what-to-do.html#support-resources">Find support</a>
+        </div>
       </section>
 
       <section aria-labelledby="case-summary">
@@ -134,41 +143,64 @@
         </ol>
         <p><a href="references.html#case-studies">Case studies in the master references</a></p>
       </section>
+
+      <aside class="related-links" aria-label="Connected mechanisms and cases">
+        <section class="infobox">
+          <h2>Linked mechanisms</h2>
+          <a class="xlink-row" href="how-chatbots-work.html#how-llms-work">Next-token prediction</a>
+          <a class="xlink-row" href="does-it-understand.html#twins-title">The twins' birthday problem</a>
+          <a class="xlink-row" href="does-it-understand-you.html#grice">Grice's maxims</a>
+          <a class="xlink-row" href="does-it-understand-you.html#ullman">Ullman's bag test</a>
+          <a class="xlink-row" href="does-it-understand-you.html#sycophancy">Sycophancy</a>
+        </section>
+        <section class="infobox">
+          <h2>Linked cases</h2>
+          <a class="xlink-row" href="#case-allan-brooks">Allan Brooks</a>
+          <a class="xlink-row" href="#case-florida-teen">Florida teen</a>
+          <a class="xlink-row" href="#case-soelberg">Stein-Erik Soelberg</a>
+          <a class="xlink-row" href="#case-ceccanti">Joe Ceccanti</a>
+          <a class="xlink-row" href="#case-mata-avianca">Mata v. Avianca</a>
+        </section>
+      </aside>
+
       <nav class="page-nav" aria-label="Previous and next pages">
         <a rel="prev" href="does-it-understand-you.html">Previous: Does it understand you?</a>
         <a rel="next" href="what-to-do.html">Next: What to do?</a>
       </nav>
+
       <footer class="site-footer">&copy; 2026 Ian Smith, Jason Spiker, Annie Van Keer, Andrew Robertson, Bishesh, Nandini Seth</footer>
     </main>
-
-    <aside class="wiki-rail" aria-label="Connected mechanisms and cases">
-      <section class="infobox">
-        <h2>Linked mechanisms</h2>
-        <a class="xlink-row" href="how-chatbots-work.html#how-llms-work">Next-token prediction</a>
-        <a class="xlink-row" href="does-it-understand.html#twins-title">The twins' birthday problem</a>
-        <a class="xlink-row" href="does-it-understand-you.html#grice">Grice's maxims</a>
-        <a class="xlink-row" href="does-it-understand-you.html#ullman">Ullman's bag test</a>
-        <a class="xlink-row" href="does-it-understand-you.html#sycophancy">Sycophancy</a>
-      </section>
-      <section class="infobox">
-        <h2>Linked cases</h2>
-        <a class="xlink-row" href="#case-allan-brooks">Allan Brooks</a>
-        <a class="xlink-row" href="#case-florida-teen">Florida teen</a>
-        <a class="xlink-row" href="#case-soelberg">Stein-Erik Soelberg</a>
-        <a class="xlink-row" href="#case-ceccanti">Joe Ceccanti</a>
-        <a class="xlink-row" href="#case-mata-avianca">Mata v. Avianca</a>
-      </section>
-    </aside>
   </div>
   <script>
-    document.querySelectorAll('.wiki-rail a[href^="#case-"], .refs-list a[href^="#cite-"]').forEach((link) => {
-      link.addEventListener('click', () => {
-        const target = document.getElementById(link.hash.slice(1));
-        if (target.closest('.case-card').hidden) {
-          document.querySelector('[data-widget="case-filter"] [data-filter="all"]').click();
+    (() => {
+      function revealCaseForHash(hash) {
+        if (!hash || hash.length < 2) return;
+        const target = document.getElementById(hash.slice(1));
+        if (!target) return;
+        const card = target.closest('.case-card');
+        if (card && card.hidden) {
+          const reset = document.querySelector('[data-widget="case-filter"] [data-filter="all"]');
+          if (reset) reset.click();
+          target.scrollIntoView({ block: 'nearest' });
         }
+      }
+
+      document.querySelectorAll('.related-links a[href^="#case-"], .refs-list a[href^="#cite-"]').forEach((link) => {
+        link.addEventListener('click', () => {
+          revealCaseForHash(link.hash);
+        });
       });
-    });
+
+      window.addEventListener('hashchange', () => {
+        revealCaseForHash(window.location.hash);
+      });
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', () => revealCaseForHash(window.location.hash), { once: true });
+      } else {
+        revealCaseForHash(window.location.hash);
+      }
+    })();
   </script>
 </body>
 </html>
