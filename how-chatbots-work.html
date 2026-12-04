@@ -39,32 +39,7 @@
       <h1>How do chatbots work?</h1>
       <p class="lead">Large language models (LLMs) are designed to process and generate human language as text.</p>
 
-      <div class="wide-slot">
-        <div class="exhibit-card" data-widget="next-word" role="region" aria-labelledby="next-word-title">
-          <div class="exhibit-bar"><h2 id="next-word-title">Predict the next word</h2></div>
-          <div class="exhibit-body">
-            <p class="storm-sentence">The cat sat on the ...</p>
-            <details class="content-note">
-              <summary>Reveal possible next words</summary>
-              <ul class="prediction-list" aria-label="Illustrative probabilities for the cat example">
-                <li class="prediction-row"><span>mat</span><span class="prob-track" aria-hidden="true"><span class="prob-fill" style="--probability: 50%"></span></span><span class="prob-value">50%</span></li>
-                <li class="prediction-row"><span>floor</span><span class="prob-track" aria-hidden="true"><span class="prob-fill" style="--probability: 30%"></span></span><span class="prob-value">30%</span></li>
-                <li class="prediction-row"><span>sofa</span><span class="prob-track" aria-hidden="true"><span class="prob-fill" style="--probability: 20%"></span></span><span class="prob-value">20%</span></li>
-              </ul>
-            </details>
-            <h3>Try two more prompts</h3>
-            <div class="storm-prompts" role="group" aria-label="Example prompts">
-              <button type="button" class="prompt-tab" aria-pressed="true">I had a rough week.</button>
-              <button type="button" class="prompt-tab" aria-pressed="false">Do we only use 10% of our brains?</button>
-            </div>
-            <p class="storm-caption" data-next-note>Choose a candidate to change the next token in the reply.</p>
-            <p class="storm-rewrite" data-next-prefix>That sounds hard</p>
-            <ul class="storm-predictions" data-predictions></ul>
-            <noscript><p>After “That sounds”, “hard”, “tough”, and “exhausting” are possible next tokens.</p></noscript>
-          </div>
-          <div class="exhibit-foot"><p>All probabilities in this exhibit are illustrative.</p></div>
-        </div>
-      </div>
+      
 
       <section aria-labelledby="how-llms-work">
         <h2 id="how-llms-work">How do LLMs work?</h2>
@@ -78,7 +53,7 @@
           </figure>
         </div>
 
-        <p>Typically these LLMs are built with large numbers of <button type="button" class="term-btn" data-term="Tunable parameters" data-def="Numerical values (weights) inside a neural network that are adjusted during training to improve its predictions.">tunable parameters</button>. These parameters implement a mathematical function and are adjusted during training to improve its ability to predict tokens. During the process, models are exposed to enormous quantities of text and learn statistical relationships between words, phrases and broader linguistic patterns.<sup class="cite" id="cite-3"><a href="#ref-3">[3]</a></sup> Below we see the comparison of the number of words early LLM models see compared to what a 13-year-old human sees.<sup class="cite" id="cite-4"><a href="#ref-4">[4]</a></sup></p>
+        <p>Typically these LLMs are built with large numbers of <button type="button" class="term-btn" data-term="Tunable parameters" data-def="Numerical values (weights) inside a neural network that are adjusted during training to improve its predictions.">tunable parameters</button>. These parameters implement a mathematical function and are adjusted during training to improve its ability to predict tokens. During the process, models are exposed to humongous quantities of text and learn statistical relationships between words, phrases and general linguistic patterns.<sup class="cite" id="cite-3"><a href="#ref-3">[3]</a></sup> Below we see the comparison of the number of words early LLM models see compared to what a 13-year-old human sees.<sup class="cite" id="cite-4"><a href="#ref-4">[4]</a></sup></p>
 
         <div class="wide-slot">
           <figure class="figure-plate">
@@ -92,7 +67,7 @@
         <div class="wide-slot">
           <figure class="figure-plate">
             <img src="images/neural-network.png" width="999" height="495" loading="lazy" alt="An illustrated neural network passes a photo of a dog through five connected layers, from pixel detection to identifying features and outputting the label dog.">
-            <figcaption>In this image recognition example, the network processes pixels into edges and features before classifying the image as a dog. Source: original illustration linked in the group draft.<sup class="cite" id="cite-7"><a href="#ref-7">[7]</a></sup></figcaption>
+            <figcaption>In this image recognition example, the network processes pixels into edges and features before classifying the image as a dog. Source: Notable Capital.<sup class="cite" id="cite-7"><a href="#ref-7">[7]</a></sup></figcaption>
           </figure>
         </div>
       </section>
@@ -118,6 +93,33 @@
         <p>Yet, people are increasingly using these systems for more than information and productivity. A 2026 survey by Elon University’s Imagining the Digital Future Center found that “27% of internet-using adults in the United States use AI systems for social, emotional and personal purposes.”<sup class="cite" id="cite-11"><a href="#ref-11">[11]</a></sup></p>
         <p>This is significant, and we must be cautious against assuming LLMs truly behave like humans. Their ability to produce natural language, respond to emotional cues and adopt communication styles that are familiar can encourage users to attribute human-like characteristics to them. This tendency comes from the technology’s capabilities and the way humans interpret social cues during communication. The implications of this tendency, particularly regarding what LLMs really understand, are explored in <a href="does-it-understand.html">the following section</a>.</p>
       </section>
+
+      <div class="wide-slot">
+        <div class="exhibit-card" data-widget="next-word" role="region" aria-labelledby="next-word-title">
+          <div class="exhibit-bar"><h2 id="next-word-title">Try it yourself: Predict the next word</h2></div>
+          <div class="exhibit-body">
+            <p class="storm-sentence">The cat sat on the ...</p>
+            <details class="content-note">
+              <summary>Reveal possible next words</summary>
+              <ul class="prediction-list" aria-label="Illustrative probabilities for the cat example">
+                <li class="prediction-row"><span>mat</span><span class="prob-track" aria-hidden="true"><span class="prob-fill" style="--probability: 50%"></span></span><span class="prob-value">50%</span></li>
+                <li class="prediction-row"><span>floor</span><span class="prob-track" aria-hidden="true"><span class="prob-fill" style="--probability: 30%"></span></span><span class="prob-value">30%</span></li>
+                <li class="prediction-row"><span>sofa</span><span class="prob-track" aria-hidden="true"><span class="prob-fill" style="--probability: 20%"></span></span><span class="prob-value">20%</span></li>
+              </ul>
+            </details>
+            <h3>Try two more prompts</h3>
+            <div class="storm-prompts" role="group" aria-label="Example prompts">
+              <button type="button" class="prompt-tab" aria-pressed="true">I had a rough week.</button>
+              <button type="button" class="prompt-tab" aria-pressed="false">Do we only use 10% of our brains?</button>
+            </div>
+            <p class="storm-caption" data-next-note>Choose a candidate to change the next token in the reply.</p>
+            <p class="storm-rewrite" data-next-prefix>That sounds hard</p>
+            <ul class="storm-predictions" data-predictions></ul>
+            <noscript><p>After “That sounds”, “hard”, “tough”, and “exhausting” are possible next tokens.</p></noscript>
+          </div>
+          <div class="exhibit-foot"><p>All probabilities in this exhibit are illustrative.</p></div>
+        </div>
+      </div>
 
       <section aria-labelledby="glossary-title">
         <h2 id="glossary-title">Glossary</h2>
@@ -146,7 +148,7 @@
           <li id="ref-4">Frank, Michael C. (2023). <a href="https://doi.org/10.31234/osf.io/qzbgx">“Bridging the data gap between children and large language models.”</a> PsyArXiv. <a href="#cite-4" aria-label="Back to reference 4 in the text">&#8617;</a></li>
           <li id="ref-5">BabyLM Challenge. <a href="https://babylm.github.io/">Language exposure and training data comparison.</a> <a href="#cite-5" aria-label="Back to reference 5 in the text">&#8617;</a></li>
           <li id="ref-6">LeCun, Yann; Bengio, Yoshua; and Hinton, Geoffrey (2015). <a href="https://doi.org/10.1038/nature14539">“Deep learning.”</a> <cite>Nature</cite> 521 (7553), pp. 436 to 444. <a href="#cite-6" aria-label="Back to reference 6 in the text">&#8617;</a></li>
-          <li id="ref-7">“Neural Networks.” <a href="https://cdn.prod.website-files.com/66817171a08a935845b83645/68db97c050642b88fee9f39d_6720377fb1aad73bbc9930a2_Neural%2520Networks.png">Original image source</a> supplied in the group draft. <a href="#cite-7" aria-label="Back to reference 7 in the text">&#8617;</a></li>
+          <li id="ref-7">Notable Capital. <a href="https://www.notablecap.com/blog/the-anatomy-of-a-neural-network" target="_blank" rel="noopener noreferrer">“The Anatomy of a Neural Network.”</a><a href="#cite-7" aria-label="Back to reference 7 in the text">&#8617;</a></li>
           <li id="ref-8">Vaswani, Ashish, et al. (2017). <a href="https://arxiv.org/abs/1706.03762">“Attention Is All You Need.”</a> <cite>Advances in Neural Information Processing Systems</cite> 30. <a href="#cite-8" aria-label="Back to reference 8, first citation">&#8617;<sup>1</sup></a> <a href="#cite-8b" aria-label="Back to reference 8, second citation">&#8617;<sup>2</sup></a></li>
           <li id="ref-9">Polo Club of Data Science. <a href="https://poloclub.github.io/transformer-explainer/">Transformer Explainer.</a> Georgia Tech. <a href="#cite-9" aria-label="Back to reference 9 in the text">&#8617;</a></li>
           <li id="ref-10">Ouyang, Long, et al. (2022). <a href="https://arxiv.org/pdf/2203.02155">“Training language models to follow instructions with human feedback.”</a> arXiv:2203.02155. <a href="#cite-10" aria-label="Back to reference 10 in the text">&#8617;</a></li>
