@@ -74,6 +74,7 @@
   --accent: var(--forest);
   --accent-soft: var(--forest-tint);
   --rain: var(--ink-muted);
+  --rail-bg: var(--paper-inset);
   --storm-flash: var(--paper-inset);
 
   /* QA contrast verification tokens */
@@ -920,7 +921,9 @@
 
 .site-redesign .exhibit-bar {
   padding: 0.75rem 1rem;
+  background-color: var(--paper-raised);
   border-bottom: 1px solid var(--rule-light);
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
 }
 
 .site-redesign .exhibit-bar h2,
@@ -983,7 +986,9 @@
 
 .site-redesign .exhibit-foot {
   padding: 0.75rem 1rem;
+  background-color: var(--paper-raised);
   border-top: 1px solid var(--rule-light);
+  border-radius: 0 0 var(--radius-md) var(--radius-md);
   font-family: var(--sans);
   font-size: 0.875rem;
   color: var(--ink-soft);
@@ -1151,6 +1156,18 @@
   margin-block: var(--space-3) var(--space-5);
 }
 
+.site-redesign [data-widget="ullman-bag"] [data-panel] {
+  margin-top: var(--space-4);
+}
+
+.site-redesign [data-widget="ullman-bag"] .figure-plate {
+  margin: 0 0 var(--space-4);
+}
+
+.site-redesign .exhibit-body .storm-prompts + .storm-caption {
+  margin-block-start: var(--space-3);
+}
+
 .site-redesign .table-wrap {
   max-inline-size: 100%;
   overflow-x: auto;
@@ -1173,7 +1190,7 @@
   font-family: var(--sans);
   font-size: 0.96875rem;
   line-height: 1.5;
-  font-variant-numeric: tabular-nums;
+  font-variant-numeric: normal;
 }
 
 .site-redesign .wiki-table caption {
@@ -1197,6 +1214,18 @@
   font-weight: 760;
 }
 
+.site-redesign .wiki-table tbody th {
+  background-color: var(--paper-raised);
+  color: var(--ink);
+}
+
+.site-redesign .wiki-table .number,
+.site-redesign .wiki-table .num,
+.site-redesign .wiki-table .probability,
+.site-redesign .wiki-table .prob-value {
+  font-variant-numeric: tabular-nums;
+}
+
 .site-redesign .wiki-table tr:last-child th,
 .site-redesign .wiki-table tr:last-child td {
   border-bottom: 0;
@@ -1209,6 +1238,10 @@
   display: grid;
   gap: var(--space-3);
   font-family: var(--sans);
+  font-variant-numeric: normal;
+}
+
+.site-redesign .simple-tom-bars strong {
   font-variant-numeric: tabular-nums;
 }
 
@@ -1474,6 +1507,7 @@
 .site-redesign .site-footer {
   margin-top: var(--space-7);
   padding-top: var(--space-4);
+  background-color: var(--paper-inset);
   border-top: 1px solid var(--rule);
   max-inline-size: var(--measure);
   font-family: var(--sans);
