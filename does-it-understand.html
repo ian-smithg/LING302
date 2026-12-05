@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Does it understand? | LING 302 Wiki</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/redesign.css">
+  <script src="js/site-nav.js" defer></script>
+  <script src="js/wiki.js" defer></script>
+</head>
+<body class="site-redesign layout-article">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="site-shell" data-site-shell>
+    <header class="site-index" aria-label="Wiki navigation">
+      <div class="site-brand-row">
+        <a class="site-brand" href="index.html">LING 302 Wiki</a>
+        <button type="button" data-menu-toggle aria-expanded="false" aria-controls="site-menu">Menu</button>
+      </div>
+      <div id="site-menu">
+        <nav aria-label="Wiki pages">
+          <ul class="nav-list">
+            <li><span class="nav-num" aria-hidden="true">01</span><a href="index.html">Home</a></li>
+            <li><span class="nav-num" aria-hidden="true">02</span><a href="how-chatbots-work.html">How do chatbots work?</a></li>
+            <li><span class="nav-num" aria-hidden="true">03</span><a href="does-it-understand.html" aria-current="page">Does it understand?</a></li>
+            <li><span class="nav-num" aria-hidden="true">04</span><a href="does-it-understand-you.html">Does it understand you?</a></li>
+            <li><span class="nav-num" aria-hidden="true">05</span><a href="why-this-matters.html">Why this matters</a></li>
+            <li><span class="nav-num" aria-hidden="true">06</span><a href="what-to-do.html">What to do?</a></li>
+            <li><span class="nav-num" aria-hidden="true">07</span><a href="references.html">References</a></li>
+          </ul>
+        </nav>
+        <div class="index-foot">
+          <a class="support-link-pill" href="what-to-do.html">Find support</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content" class="site-main" tabindex="-1">
+      <h1>Does it understand?</h1>
+      <p class="lead">If I asked you the following question, “How many pairs of twins do you need in a room for there to be at least a 50% chance that two people have the same birthday?” you would likely see that as being trivial: you only need one pair of twins, as they have the same birthday. When I asked DeepSeek, its response was quite different.<sup class="cite" id="cite-1"><a href="#ref-1">[1]</a></sup></p>
+
+      <div class="wide-slot">
+        <div class="exhibit-card" data-widget="twins-reveal" role="region" aria-labelledby="twins-title">
+          <div class="exhibit-bar"><h2 id="twins-title">The twins birthday problem</h2></div>
+          <div class="exhibit-body">
+            <p>Read excerpts from DeepSeek’s answer, then highlight its wording or its logic.</p>
+            <div class="segmented" role="group" aria-label="Views of DeepSeek’s answer">
+              <button type="button" class="seg-btn" data-show="plain" aria-controls="twins-plain" aria-pressed="true">Plain view</button>
+              <button type="button" class="seg-btn" data-show="form" aria-controls="twins-form" aria-pressed="false">Highlight Form (Syntax)</button>
+              <button type="button" class="seg-btn" data-show="meaning" aria-controls="twins-meaning" aria-pressed="false">Highlight Meaning (Logic)</button>
+            </div>
+            <div class="content-note" id="twins-plain" data-panel="plain">
+              <blockquote>
+                <p>“This scenario is equivalent to the standard birthday problem, where each ‘individual’ corresponds to a twin pair’s birthday.”</p>
+                <p>“Therefore, 23 pairs of twins are needed.”</p>
+              </blockquote>
+            </div>
+            <div class="content-note" id="twins-form" data-panel="form" hidden>
+              <blockquote>
+                <p>“<mark>This scenario is equivalent to</mark> the standard birthday problem, where each ‘individual’ corresponds to a twin pair’s birthday.”</p>
+                <p>“<mark>Therefore</mark>, 23 pairs of twins are needed.”</p>
+              </blockquote>
+              <p>The first phrase connects the question to a familiar problem. “Therefore” signals a conclusion. Both make the explanation easy to follow.</p>
+            </div>
+            <div class="content-note" id="twins-meaning" data-panel="meaning" hidden>
+              <blockquote>
+                <p>“This scenario is equivalent to the standard birthday problem, where <mark>each ‘individual’ corresponds to a twin pair’s birthday</mark>.”</p>
+                <p>“Therefore, <mark>23 pairs of twins</mark> are needed.”</p>
+              </blockquote>
+              <p>DeepSeek counts a birthday match between two separate pairs. The question asks for any two people. With the puzzle’s assumption that twins share a birthday, one pair gives a 100% chance.</p>
+            </div>
+            <noscript><p>DeepSeek counted matches between pairs. Under the puzzle’s assumption, the two people in a single pair already share a birthday.</p></noscript>
+          </div>
+          <div class="exhibit-foot"><p>Source: DeepSeek response reproduced in the LING 302 Unit 5 slides.<sup class="cite" id="cite-1b"><a href="#ref-1">[1]</a></sup></p></div>
+        </div>
+      </div>
+
+      <section aria-labelledby="birthday-paradox">
+        <h2 id="birthday-paradox">The standard birthday problem</h2>
+        <p>The question is an alteration to the standard birthday problem or birthday paradox, a common teaching tool in entry-level discrete mathematics courses. The standard question asks how many people are needed for that 50% probability. Because this question is so common, the LLM has likely seen it many times in its training data, and it may have responded this way because it had seen the standard version more often than any alterations.</p>
+        <p>It writes fluently enough that if you just skimmed through what it was saying, it would seem as if it came up with an answer that was right. Reading through it carefully, you find yourself asking: does it understand?</p>
+        <div class="wide-slot">
+          <figure class="figure-plate">
+            <img src="images/deepseek-twins-1.png" width="678" height="164" loading="lazy" alt="DeepSeek treats each twin pair as one individual and calculates the probability of a shared birthday between two pairs.">
+            <figcaption>DeepSeek’s setup treats each pair as one entry in the calculation. Source: LING 302 Unit 5 slides.<sup class="cite" id="cite-1c"><a href="#ref-1">[1]</a></sup></figcaption>
+          </figure>
+        </div>
+        <div class="wide-slot">
+          <figure class="figure-plate">
+            <img src="images/deepseek-twins-2.png" width="718" height="151" loading="lazy" alt="DeepSeek concludes that 23 pairs are needed, giving 50.73 percent for 23 pairs and 47.57 percent for 22 pairs.">
+            <figcaption>DeepSeek’s conclusion gives odds for a match across pairs. Source: LING 302 Unit 5 slides.<sup class="cite" id="cite-1d"><a href="#ref-1">[1]</a></sup></figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section aria-labelledby="form-and-meaning">
+        <h2 id="form-and-meaning">What does understanding mean?</h2>
+        <p>Even saying that we understand something can be difficult to define and check for it to be true. A common method of showing our understanding is in our education with testing. These tests that we do are supposed to reflect that you understood the content taught to you and in my eyes are equivalent to a benchmark that is used to check the understanding of an LLM. You can cram and memorize and get a good score, which to an evaluator may look like understanding. This has been seen in chatbots. In one study, they were tested with two sets of mathematical questions. The first set was similar to questions they had already seen. In the second set, only the numbers changed, so they were still the same problems. The performance of every model dropped when faced with this change.<sup class="cite" id="cite-2"><a href="#ref-2">[2]</a></sup></p>
+        <p>So how do we really evaluate understanding? As humans using language, we work on a couple of levels to demonstrate our understanding:</p>
+        <ul>
+          <li><strong>Form:</strong> This is the syntax of our language. It’s all about how the words we use fit together to create language.</li>
+          <li><strong>Meaning:</strong> This is the semantics of the language we use. It is all about what words mean and how the surrounding words and concepts relate.</li>
+        </ul>
+        <p>Looking at these two parts of our understanding of language and the modified birthday paradox example above, we can see where the answer breaks down. The form of what the LLM says looks correct. It seems to have missed the meaning of the words. Chatbots are strongest in form, as it has been said that chatbots are almost always grammatical.<sup class="cite" id="cite-3"><a href="#ref-3">[3]</a></sup> The many examples of hallucinations show that they can struggle with meaning.</p>
+        <div class="wide-slot">
+          <figure class="figure-plate">
+            <img src="images/strawberry-hallucination.png" width="650" height="567" loading="lazy" alt="ChatGPT 4o first counts two r’s in strawberry, then counts three after the user adds ‘Verify with code.’">
+            <figcaption>ChatGPT 4o gives two different counts for “strawberry.” There are three r’s. Source: OpenAI Developer Community.<sup class="cite" id="cite-4"><a href="#ref-4">[4]</a></sup></figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section aria-labelledby="octopus-test">
+        <h2 id="octopus-test">The Octopus Test</h2>
+        <p>In <a href="how-chatbots-work.html">section two</a> we go over how models are trained by seeing tons of text and creating relationships between words. This in a way is analogous to what is called the Octopus Test.</p>
+        <p>The Octopus Test has a very simple setup: there are two islands and one person on each of those islands. To communicate, the two people use a telephone line that travels underneath the ocean. There is a very smart octopus listening in on all the conversations these two people are having, and after some time it learns the language. It is able to cut off one of the people and talk as if it were that person, and the other person doesn’t notice.<sup class="cite" id="cite-5"><a href="#ref-5">[5]</a></sup></p>
+        <div class="wide-slot">
+          <figure class="figure-plate">
+            <img src="images/octopus-test.png" width="1021" height="431" alt="Two islands, each with a stick figure holding a phone. A cable runs between them under the sea, and an octopus sits on the cable listening in.">
+            <figcaption>The Octopus Test from Bender and Koller. The octopus only ever sees what travels through the line. Drawing by Ian Smith.</figcaption>
+          </figure>
+        </div>
+        <p>Now comes a thought experiment. Imagine you were to bring the very smart octopus onto land and ask it to point out something it has never seen before, like a coconut. Would it be able to? If it couldn’t do that but it could use language, does it understand?</p>
+      </section>
+
+      <section aria-labelledby="what-the-experts-say">
+        <h2 id="what-the-experts-say">What do the experts say?</h2>
+        <p>Among experts in the field, there are two sides to the debate.<sup class="cite" id="cite-6"><a href="#ref-6">[6]</a></sup></p>
+        <h3>Side 1: they do understand, or will</h3>
+        <p>People on this side of the debate say that because LLMs produce human-like text and perform as well as or better than humans on tests and benchmarks, they do understand. If they fail, it’s just a matter of scale: the LLMs just need to get bigger.</p>
+        <h3>Side 2: they do not understand, or cannot</h3>
+        <p>People on this side say that no matter how fluent LLMs sound, they have no mental models of the world. They learned the form of language without its meaning, which is what the Octopus Test is trying to show. People on this side also say that fluency is tricking people: because it sounds like a human, we assign human understanding to it. This is called the ELIZA effect.</p>
+        <p>Because understanding is so hard to define, it’s hard to know when something understands, so you may land on either side of the debate. Neither side disputes that chatbots sound like they understand. That is where the problem lies, and it is why it is important to keep in mind when using chatbots that they may not actually understand.</p>
+      </section>
+
+      <section class="refs-section" aria-labelledby="references-title">
+        <h2 id="references-title">References</h2>
+        <ol class="refs-list">
+          <li id="ref-1">University of Calgary (Fall 2026). <a href="https://d2l.ucalgary.ca/d2l/le/content/770734/viewContent/7752190/View">LING 302 Unit 5 lecture slides</a>, slides 9 to 16. D2L sign-in required. <a href="#cite-1" aria-label="Back to reference 1, first citation">&#8617;<sup>1</sup></a> <a href="#cite-1b" aria-label="Back to reference 1, second citation">&#8617;<sup>2</sup></a> <a href="#cite-1c" aria-label="Back to reference 1, third citation">&#8617;<sup>3</sup></a> <a href="#cite-1d" aria-label="Back to reference 1, fourth citation">&#8617;<sup>4</sup></a></li>
+          <li id="ref-2">Mirzadeh, Iman, et al. (2024). <a href="https://arxiv.org/abs/2410.05229">“GSM-Symbolic: Understanding the Limitations of Mathematical Reasoning in Large Language Models.”</a> arXiv:2410.05229. <a href="#cite-2" aria-label="Back to reference 2 in the text">&#8617;</a></li>
+          <li id="ref-3">Contreras Kallens, Pablo; Kristensen-McLachlan, Ross Deans; and Christiansen, Morten H. (2023). <a href="https://onlinelibrary.wiley.com/doi/10.1111/cogs.13256">“Large Language Models Demonstrate the Potential of Statistical Learning in Language.”</a> <cite>Cognitive Science</cite> 47 (3), e13256. <a href="#cite-3" aria-label="Back to reference 3 in the text">&#8617;</a></li>
+          <li id="ref-4">OpenAI Developer Community (2024). <a href="https://community.openai.com/t/incorrect-count-of-r-characters-in-the-word-strawberry/829618">“Incorrect count of ‘r’ characters in the word ‘strawberry’.”</a> Forum thread and screenshot. <a href="#cite-4" aria-label="Back to reference 4 in the text">&#8617;</a></li>
+          <li id="ref-5">Bender, Emily M., and Koller, Alexander (2020). <a href="https://aclanthology.org/2020.acl-main.463/">“Climbing towards NLU: On Meaning, Form, and Understanding in the Age of Data.”</a> <cite>Proceedings of the 58th Annual Meeting of the Association for Computational Linguistics</cite>, pp. 5185 to 5198. <a href="#cite-5" aria-label="Back to reference 5 in the text">&#8617;</a></li>
+          <li id="ref-6">Mitchell, Melanie, and Krakauer, David C. (2023). <a href="https://www.pnas.org/doi/10.1073/pnas.2215907120">“The debate over understanding in AI’s large language models.”</a> <cite>Proceedings of the National Academy of Sciences</cite> 120 (13), e2215907120. <a href="#cite-6" aria-label="Back to reference 6 in the text">&#8617;</a></li>
+        </ol>
+      </section>
+
+      <aside class="related-links" aria-label="Connected mechanisms and cases">
+        <section class="infobox" aria-labelledby="mechanisms-title">
+          <h2 id="mechanisms-title">Linked mechanisms</h2>
+          <a class="xlink-row" href="how-chatbots-work.html">Next-token prediction</a>
+          <a class="xlink-row" href="does-it-understand.html#form-and-meaning">Form and meaning</a>
+          <a class="xlink-row" href="does-it-understand-you.html">Social cues and trust</a>
+        </section>
+        <section class="infobox" aria-labelledby="cases-title">
+          <h2 id="cases-title">Linked cases</h2>
+          <a class="xlink-row" href="why-this-matters.html#case-allan-brooks">Allan Brooks</a>
+          <a class="xlink-row" href="why-this-matters.html#case-florida-teen">Florida teen</a>
+          <a class="xlink-row" href="why-this-matters.html#case-soelberg">Soelberg case</a>
+          <a class="xlink-row" href="why-this-matters.html#case-ceccanti">Ceccanti case</a>
+          <a class="xlink-row" href="why-this-matters.html#case-mata-avianca">Mata v. Avianca</a>
+        </section>
+      </aside>
+
+      <nav class="page-nav" aria-label="Previous and next pages">
+        <a href="how-chatbots-work.html" rel="prev">Previous: How do chatbots work?</a>
+        <a href="does-it-understand-you.html" rel="next">Next: Does it understand you?</a>
+      </nav>
+
+      <footer class="site-footer">&copy; 2026 Ian Smith, Jason Spiker, Annie Van Keer, Andrew Robertson, Bishesh, Nandini Seth</footer>
+    </main>
+  </div>
+</body>
+</html>
