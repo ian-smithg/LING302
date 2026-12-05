@@ -44,207 +44,6 @@
       <h1>When chatbots feel human</h1>
       <p class="lead">We are students at the University of Calgary in Alberta, Canada. We all did a course learning about large language models (LLMs) and one thing in particular stood out to us: people and their relationships with LLMs, and the dangers of these relationships.</p>
 
-      <!-- B7: Build a reply one word at a time exhibit slot -->
-      <div class="wide-slot storm-slot" data-exhibit-slot="alphabet-storm">
-        <section id="alphabet-storm" class="storm-exhibit" data-storm-exhibit data-qa-stage aria-labelledby="alphabet-storm-title">
-          <div class="storm-header">
-            <div class="storm-header-main">
-              <p class="storm-kicker" data-storm-weights-label>Illustrative weights</p>
-              <h2 id="alphabet-storm-title" class="storm-title">Build a reply one word at a time</h2>
-            </div>
-          </div>
-
-          <div id="alphabet-storm-walkthrough" class="storm-walkthrough" data-storm-walkthrough>
-            <div class="storm-walkthrough-head">
-              <h3>How the walkthrough works</h3>
-              <div class="storm-walkthrough-progress">
-                <span data-walkthrough-progress>Step 1 of 6</span>
-                <span class="storm-dots" aria-hidden="true">
-                  <span class="storm-dot" data-dot="0" data-active="true"></span>
-                  <span class="storm-dot" data-dot="1" data-active="false"></span>
-                  <span class="storm-dot" data-dot="2" data-active="false"></span>
-                  <span class="storm-dot" data-dot="3" data-active="false"></span>
-                  <span class="storm-dot" data-dot="4" data-active="false"></span>
-                  <span class="storm-dot" data-dot="5" data-active="false"></span>
-                </span>
-              </div>
-            </div>
-
-            <p class="sr-only" data-storm-step-status role="status" aria-live="polite">Step 1 of 6: Prompt</p>
-
-            <ol class="storm-walkthrough-list" data-walkthrough-list>
-              <li id="alphabet-storm-step-1" class="storm-step-card" data-storm-step="0" data-active="true">
-                <h4>1. Prompt</h4>
-                <p>A conversation starts with a prompt. Here the starting phrase is "That sounds" or "No. We", and the model continues from that fixed prefix.</p>
-              </li>
-
-              <li id="alphabet-storm-step-2" class="storm-step-card" data-storm-step="1" data-active="false">
-                <h4>2. Token pieces</h4>
-                <p><span data-storm-token-pieces>Tokens are pieces of text, such as whole words or parts of words.</span> The chart tracks four word positions after the prefix.</p>
-              </li>
-
-              <li id="alphabet-storm-step-3" class="storm-step-card" data-storm-step="2" data-active="false">
-                <h4>3. Candidate odds</h4>
-                <p>At each position, the model scores candidate next tokens. <span data-storm-weight-note>This toy model uses the same illustrative weights at each position for a given temperature setting.</span></p>
-              </li>
-
-              <li id="alphabet-storm-step-4" class="storm-step-card" data-storm-step="3" data-active="false">
-                <h4>4. Sampled choice</h4>
-                <p><span data-storm-context>A language model uses the preceding tokens to assign probabilities to possible next tokens. <a href="how-chatbots-work.html#how-llms-work">Read how next-token prediction works</a>.</span> Sampling picks one branch from those weighted odds.</p>
-              </li>
-
-              <li id="alphabet-storm-step-5" class="storm-step-card" data-storm-step="4" data-active="false">
-                <h4>5. Unchosen branches</h4>
-                <p>Every roll leaves other plausible continuations behind. Rolling 20 paths at once shows how often different branches get picked under the same weights.</p>
-              </li>
-
-              <li id="alphabet-storm-free-play" class="storm-step-card" data-storm-step="5" data-active="false">
-                <h4>6. Free play</h4>
-                <p>Try rolling one word, picking a manual example, switching prompts, or testing Safe, Balanced, and Wild temperatures using the controls below the chart.</p>
-              </li>
-            </ol>
-
-            <div class="storm-walkthrough-actions" hidden>
-              <button type="button" class="storm-btn" data-step-prev aria-label="Previous walkthrough step" disabled>Back</button>
-              <button type="button" class="storm-btn" data-step-next>Next</button>
-              <a class="storm-link-action" href="#alphabet-storm-free-play">Skip to free play</a>
-            </div>
-          </div>
-
-          <div class="storm-stage-wrap">
-            <div class="storm-plot" data-storm-plot data-qa-plot>
-              <canvas aria-hidden="true"></canvas>
-              <div class="storm-fragments" data-storm-fragments aria-hidden="true"></div>
-              <svg class="storm-svg" data-storm-svg data-qa-static viewBox="0 0 960 440" role="img" aria-label="Branching token prediction chart">
-                <line class="storm-edge" x1="96" y1="220" x2="288" y2="92" />
-                <line class="storm-edge" x1="96" y1="220" x2="288" y2="220" />
-                <line class="storm-edge" x1="96" y1="220" x2="288" y2="348" />
-                <g class="storm-node storm-node--prefix" transform="translate(96, 220)">
-                  <rect class="storm-node-box" x="-69" y="-27" width="138" height="54" rx="6" ry="6" />
-                  <text class="storm-node-label" x="0" y="-9">That sounds</text>
-                  <text class="storm-node-sub" x="0" y="12">Start</text>
-                </g>
-                <g class="storm-node storm-node--current" transform="translate(288, 92)">
-                  <rect class="storm-node-box" x="-68" y="-27" width="136" height="54" rx="6" ry="6" />
-                  <text class="storm-node-label" x="0" y="-9">hard</text>
-                  <text class="storm-node-sub" x="0" y="12">52%</text>
-                </g>
-                <g class="storm-node storm-node--current" transform="translate(288, 220)">
-                  <rect class="storm-node-box" x="-68" y="-27" width="136" height="54" rx="6" ry="6" />
-                  <text class="storm-node-label" x="0" y="-9">tough</text>
-                  <text class="storm-node-sub" x="0" y="12">31%</text>
-                </g>
-                <g class="storm-node storm-node--current" transform="translate(288, 348)">
-                  <rect class="storm-node-box" x="-68" y="-27" width="136" height="54" rx="6" ry="6" />
-                  <text class="storm-node-label" x="0" y="-9">exhausting</text>
-                  <text class="storm-node-sub" x="0" y="12">17%</text>
-                </g>
-              </svg>
-            </div>
-            <p class="storm-reading-cue" data-storm-reading-cue>Left to right: starting prompt, then four word positions with three candidates each.</p>
-          </div>
-
-          <div class="storm-quick-bar" hidden>
-            <button type="button" class="storm-btn storm-btn--primary" data-storm-roll>Roll</button>
-            <button type="button" class="storm-btn" data-storm-pause aria-pressed="false">Pause motion</button>
-          </div>
-
-          <div class="storm-readout-row">
-            <div class="storm-reply-panel">
-              <div class="storm-reply-meta">
-                <span>Current reply</span>
-                <span>Toy model (4 positions)</span>
-              </div>
-              <p class="storm-reply-text" data-storm-reply>That sounds</p>
-              <p class="storm-status" data-storm-status role="status" aria-live="polite">Roll or choose a word to extend the reply.</p>
-            </div>
-
-            <div class="storm-odds-panel">
-              <p class="storm-control-label" data-storm-odds-heading>Next word odds at position 1 (illustrative)</p>
-              <ul class="storm-odds-list" data-storm-odds-list>
-                <li><span>hard</span><span>52%</span></li>
-                <li><span>tough</span><span>31%</span></li>
-                <li><span>exhausting</span><span>17%</span></li>
-              </ul>
-            </div>
-          </div>
-
-          <div id="alphabet-storm-controls" class="storm-controls-grid" hidden>
-            <div class="storm-control-row">
-              <p class="storm-control-label">Pick a word</p>
-              <div class="storm-candidates" data-storm-candidates role="group" aria-label="Manual candidate choice (illustrative)">
-                <button type="button" class="storm-btn storm-candidate-btn" data-storm-choice="0" aria-pressed="false">hard 52%</button>
-                <button type="button" class="storm-btn storm-candidate-btn" data-storm-choice="1" aria-pressed="false">tough 31%</button>
-                <button type="button" class="storm-btn storm-candidate-btn" data-storm-choice="2" aria-pressed="false">exhausting 17%</button>
-              </div>
-            </div>
-
-            <div class="storm-control-row">
-              <p class="storm-control-label">Prompt</p>
-              <div class="storm-btn-group">
-                <button type="button" class="storm-btn" data-storm-back aria-label="Back one word" disabled>Back one word</button>
-                <button type="button" class="storm-btn" data-storm-prompt="0" aria-pressed="true">That sounds</button>
-                <button type="button" class="storm-btn" data-storm-prompt="1" aria-pressed="false">No. We</button>
-              </div>
-            </div>
-
-            <div class="storm-control-row">
-              <p class="storm-control-label">Temperature</p>
-              <div class="storm-btn-group" role="group" aria-label="Temperature setting">
-                <button type="button" class="storm-btn" data-storm-temp="safe" aria-pressed="false">Safe (70/22/8)</button>
-                <button type="button" class="storm-btn" data-storm-temp="balanced" aria-pressed="true">Balanced (52/31/17)</button>
-                <button type="button" class="storm-btn" data-storm-temp="wild" aria-pressed="false">Wild (38/34/28)</button>
-              </div>
-            </div>
-
-            <div class="storm-control-row">
-              <p class="storm-control-label">Paths</p>
-              <div class="storm-btn-group">
-                <button type="button" class="storm-btn" data-storm-batch>Roll x20</button>
-                <button type="button" class="storm-btn" data-storm-start-over disabled>Start over</button>
-              </div>
-              <p class="storm-end-note" data-storm-end-note hidden>All four positions are filled. Choose Start over or Back one word to continue.</p>
-            </div>
-
-            <div class="storm-batch-panel" data-storm-batch-panel hidden>
-              <p class="storm-control-label" data-storm-batch-note>20 independent paths from the current prefix:</p>
-              <ul class="storm-batch-list" data-storm-batch-list></ul>
-            </div>
-          </div>
-        </section>
-
-        <details data-legacy-storm open>
-          <summary>Basic example: Break it into tokens</summary>
-          <div id="storm-exhibit" class="exhibit-card" role="region" aria-labelledby="storm-title">
-          <div class="exhibit-bar"><h2 id="storm-title">Alphabet Storm</h2></div>
-          <div class="exhibit-body">
-            <div class="storm-interface">
-              <div class="storm-controls">
-                <div class="storm-prompts" role="group" aria-label="Example prompts">
-                  <button type="button" class="prompt-tab" aria-pressed="true">I had a rough week.</button>
-                  <button type="button" class="prompt-tab" aria-pressed="false">Do we only use 10% of our brains?</button>
-                </div>
-                <button type="button" id="toggle-storm-btn" aria-controls="storm-details" aria-expanded="false">Break it into tokens</button>
-              </div>
-              <div class="storm-stage">
-                <div class="storm-scatter" aria-hidden="true" hidden></div>
-                <p class="storm-label">Chatbot reply</p>
-                <p class="storm-sentence">That sounds hard. Want to talk about it?</p>
-                <div class="storm-tokens" hidden></div>
-              </div>
-              <div class="storm-details" id="storm-details" hidden>
-                <p id="storm-caption" class="storm-caption">The model picked the highlighted word by probability. Pick a different one and the reply changes.</p>
-                <ul class="storm-predictions" data-predictions aria-describedby="storm-caption"></ul>
-                <p class="storm-rewrite" hidden></p>
-              </div>
-              <noscript><p>In this example, “tough” and “exhausting” are also possible next tokens after “That sounds”.</p></noscript>
-            </div>
-          </div>
-          <div class="exhibit-foot"><p>The replies and probabilities are illustrative.</p></div>
-        </div>
-        </details>
-      </div>
-
       <section aria-labelledby="why-we-made-this">
         <h2 id="why-we-made-this">Why we made this project</h2>
         <p>We were tasked with doing a final project about something that we had learned or found particularly concerning throughout the course. As we explored the capabilities of LLMs, we became increasingly interested in how people interact with them, particularly as these technologies become more commonplace in our everyday lives. We decided to create a public service announcement (PSA) in the form of a website to explore this issue and demonstrate our thesis:</p>
@@ -277,6 +76,199 @@
             <p>Read cases where people put their trust in chatbot replies.</p>
           </li>
         </ol>
+      </section>
+
+      <section id="how-we-built-this" class="build-section" aria-labelledby="how-we-built-this-title">
+        <h2 id="how-we-built-this-title">How we built this site</h2>
+        <p>After planning and deciding on a shared layout of the pieces and parts, we built the majority of this site using an LLM coding agent (an LLM that can read, write, and run code inside a project folder). Given the nature of the discussion here, we feel that you should know how and where we used it, and how we guided the LLM.</p>
+
+        <h3>Who did what</h3>
+        <p>The six of us researched the topic, chose the cases and sources, and wrote the main texts in each page. Ian set up the initial repository structure and skeleton of the site. Bishesh then used the coding agent to mock up and iterate on the visual engineering of the site. We guided the design direction and steered the agent according to our tastes.</p>
+
+        <h3>How we worked</h3>
+        <p>Three visual directions were mocked up by the agent, of which we picked one. The exhibit below went through numerous mockups of its own. We tested the finished pages in a browser at phone and desktop widths to verify the user experience.</p>
+
+        <h3>How the exhibit works</h3>
+        <p>The exhibit is a kind of toy. Each prompt has four word positions and three candidate words each. We set the odds of the words by hand for illustrative purposes. The Roll function draws a random number and picks a word using those odds. There&rsquo;s also three sets of odds (Safe, Balanced, and Wild) that tweak those numbers a bit, very very roughly approximating a sort of stand-in for an actual model&rsquo;s <a href="does-it-understand-you.html#anthropomorphism">temperature setting</a>. The Roll x20 function finishes the reply 20 times over from wherever you are without changing your reply, which shows you how often each word wins. The moving WebGL background and its lightning strikes are drawn after a word is picked, purely as a visual element.</p>
+
+        <h3>Where the agent needed checking</h3>
+        <p>The agent did miss some problems that got through its own screenshot checks, and they were only detected when one of us clicked through the exhibit and watched it move. Although we wanted to demonstrate the agent&rsquo;s auto-verification strategy by setting up an automatic screenshot verification check, we stopped trusting that during development. In an earlier iteration the agent also mixed together three separate things: how a reader judges what a speaker meant, the probability a model gives a word, and what Posner, Park and Schmitt found about trust. We separated them conceptually and tightened the meaning around that section before anything went on the page.</p>
+
+        <h3>What we take from it</h3>
+        <p>The agent was certainly speedy and useful for work we had already decided that we wanted. The JavaScript for this exhibit alone is about 1,100 lines, and the agent wrote it. It could not tell us which of our claims were true, and the following pages explain why: a model <a href="how-chatbots-work.html#how-llms-work">predicts likely words</a>, and likely words can sometimes be wrong.</p>
+        <p>We came to learn that as much as LLMs are useful as tools meant to bolster and accelerate the intent of our work, and our subsequent understanding of the world, this wiki serves to teach you that they don&rsquo;t understand like we humans do. That is, at least not from our understanding of understanding.</p>
+
+        <div class="build-exhibit-toggle" data-build-toggle-wrap hidden>
+          <button type="button" class="build-toggle" data-build-toggle aria-expanded="false" aria-controls="build-exhibit">Show the exhibit</button>
+        </div>
+        <div id="build-exhibit" class="wide-slot storm-slot build-exhibit" data-exhibit-slot="alphabet-storm">
+            <section id="alphabet-storm" class="storm-exhibit" data-storm-exhibit data-qa-stage aria-labelledby="alphabet-storm-title">
+              <div class="storm-header">
+                <div class="storm-header-main">
+                  <p class="storm-kicker" data-storm-weights-label>Illustrative weights</p>
+                  <h2 id="alphabet-storm-title" class="storm-title">Build a reply one word at a time</h2>
+                </div>
+              </div>
+
+              <div id="alphabet-storm-walkthrough" class="storm-walkthrough" data-storm-walkthrough>
+                <div class="storm-walkthrough-head">
+                  <h3>How the walkthrough works</h3>
+                  <div class="storm-walkthrough-progress">
+                    <span data-walkthrough-progress>Step 1 of 6</span>
+                    <span class="storm-dots" aria-hidden="true">
+                      <span class="storm-dot" data-dot="0" data-active="true"></span>
+                      <span class="storm-dot" data-dot="1" data-active="false"></span>
+                      <span class="storm-dot" data-dot="2" data-active="false"></span>
+                      <span class="storm-dot" data-dot="3" data-active="false"></span>
+                      <span class="storm-dot" data-dot="4" data-active="false"></span>
+                      <span class="storm-dot" data-dot="5" data-active="false"></span>
+                    </span>
+                  </div>
+                </div>
+
+                <p class="sr-only" data-storm-step-status role="status" aria-live="polite">Step 1 of 6: Prompt</p>
+
+                <ol class="storm-walkthrough-list" data-walkthrough-list>
+                  <li id="alphabet-storm-step-1" class="storm-step-card" data-storm-step="0" data-active="true">
+                    <h4>1. Prompt</h4>
+                    <p>A conversation starts with a prompt. Here the starting phrase is "That sounds" or "No. We", and the model continues from that fixed prefix.</p>
+                  </li>
+
+                  <li id="alphabet-storm-step-2" class="storm-step-card" data-storm-step="1" data-active="false">
+                    <h4>2. Token pieces</h4>
+                    <p><span data-storm-token-pieces>Tokens are pieces of text, such as whole words or parts of words.</span> The chart tracks four word positions after the prefix.</p>
+                  </li>
+
+                  <li id="alphabet-storm-step-3" class="storm-step-card" data-storm-step="2" data-active="false">
+                    <h4>3. Candidate odds</h4>
+                    <p>At each position, the model scores candidate next tokens. <span data-storm-weight-note>This toy model uses the same illustrative weights at each position for a given temperature setting.</span></p>
+                  </li>
+
+                  <li id="alphabet-storm-step-4" class="storm-step-card" data-storm-step="3" data-active="false">
+                    <h4>4. Sampled choice</h4>
+                    <p><span data-storm-context>A language model uses the preceding tokens to assign probabilities to possible next tokens. <a href="how-chatbots-work.html#how-llms-work">Read how next-token prediction works</a>.</span> Sampling picks one branch from those weighted odds.</p>
+                  </li>
+
+                  <li id="alphabet-storm-step-5" class="storm-step-card" data-storm-step="4" data-active="false">
+                    <h4>5. Unchosen branches</h4>
+                    <p>Every roll leaves other plausible continuations behind. Rolling 20 paths at once shows how often different branches get picked under the same weights.</p>
+                  </li>
+
+                  <li id="alphabet-storm-free-play" class="storm-step-card" data-storm-step="5" data-active="false">
+                    <h4>6. Free play</h4>
+                    <p>Try rolling one word, picking a manual example, switching prompts, or testing Safe, Balanced, and Wild temperatures using the controls below the chart.</p>
+                  </li>
+                </ol>
+
+                <div class="storm-walkthrough-actions" hidden>
+                  <button type="button" class="storm-btn" data-step-prev aria-label="Previous walkthrough step" disabled>Back</button>
+                  <button type="button" class="storm-btn" data-step-next>Next</button>
+                  <a class="storm-link-action" href="#alphabet-storm-free-play">Skip to free play</a>
+                </div>
+              </div>
+
+              <div class="storm-stage-wrap">
+                <div class="storm-plot" data-storm-plot data-qa-plot>
+                  <canvas aria-hidden="true"></canvas>
+                  <div class="storm-fragments" data-storm-fragments aria-hidden="true"></div>
+                  <svg class="storm-svg" data-storm-svg data-qa-static viewBox="0 0 960 440" role="img" aria-label="Branching token prediction chart">
+                    <line class="storm-edge" x1="96" y1="220" x2="288" y2="92" />
+                    <line class="storm-edge" x1="96" y1="220" x2="288" y2="220" />
+                    <line class="storm-edge" x1="96" y1="220" x2="288" y2="348" />
+                    <g class="storm-node storm-node--prefix" transform="translate(96, 220)">
+                      <rect class="storm-node-box" x="-69" y="-27" width="138" height="54" rx="6" ry="6" />
+                      <text class="storm-node-label" x="0" y="-9">That sounds</text>
+                      <text class="storm-node-sub" x="0" y="12">Start</text>
+                    </g>
+                    <g class="storm-node storm-node--current" transform="translate(288, 92)">
+                      <rect class="storm-node-box" x="-68" y="-27" width="136" height="54" rx="6" ry="6" />
+                      <text class="storm-node-label" x="0" y="-9">hard</text>
+                      <text class="storm-node-sub" x="0" y="12">52%</text>
+                    </g>
+                    <g class="storm-node storm-node--current" transform="translate(288, 220)">
+                      <rect class="storm-node-box" x="-68" y="-27" width="136" height="54" rx="6" ry="6" />
+                      <text class="storm-node-label" x="0" y="-9">tough</text>
+                      <text class="storm-node-sub" x="0" y="12">31%</text>
+                    </g>
+                    <g class="storm-node storm-node--current" transform="translate(288, 348)">
+                      <rect class="storm-node-box" x="-68" y="-27" width="136" height="54" rx="6" ry="6" />
+                      <text class="storm-node-label" x="0" y="-9">exhausting</text>
+                      <text class="storm-node-sub" x="0" y="12">17%</text>
+                    </g>
+                  </svg>
+                </div>
+                <p class="storm-reading-cue" data-storm-reading-cue>Left to right: starting prompt, then four word positions with three candidates each.</p>
+              </div>
+
+              <div class="storm-quick-bar" hidden>
+                <button type="button" class="storm-btn storm-btn--primary" data-storm-roll>Roll</button>
+                <button type="button" class="storm-btn" data-storm-pause aria-pressed="false">Pause motion</button>
+              </div>
+
+              <div class="storm-readout-row">
+                <div class="storm-reply-panel">
+                  <div class="storm-reply-meta">
+                    <span>Current reply</span>
+                    <span>Toy model (4 positions)</span>
+                  </div>
+                  <p class="storm-reply-text" data-storm-reply>That sounds</p>
+                  <p class="storm-status" data-storm-status role="status" aria-live="polite">Roll or choose a word to extend the reply.</p>
+                </div>
+
+                <div class="storm-odds-panel">
+                  <p class="storm-control-label" data-storm-odds-heading>Next word odds at position 1 (illustrative)</p>
+                  <ul class="storm-odds-list" data-storm-odds-list>
+                    <li><span>hard</span><span>52%</span></li>
+                    <li><span>tough</span><span>31%</span></li>
+                    <li><span>exhausting</span><span>17%</span></li>
+                  </ul>
+                </div>
+              </div>
+
+              <div id="alphabet-storm-controls" class="storm-controls-grid" hidden>
+                <div class="storm-control-row">
+                  <p class="storm-control-label">Pick a word</p>
+                  <div class="storm-candidates" data-storm-candidates role="group" aria-label="Manual candidate choice (illustrative)">
+                    <button type="button" class="storm-btn storm-candidate-btn" data-storm-choice="0" aria-pressed="false">hard 52%</button>
+                    <button type="button" class="storm-btn storm-candidate-btn" data-storm-choice="1" aria-pressed="false">tough 31%</button>
+                    <button type="button" class="storm-btn storm-candidate-btn" data-storm-choice="2" aria-pressed="false">exhausting 17%</button>
+                  </div>
+                </div>
+
+                <div class="storm-control-row">
+                  <p class="storm-control-label">Prompt</p>
+                  <div class="storm-btn-group">
+                    <button type="button" class="storm-btn" data-storm-back aria-label="Back one word" disabled>Back one word</button>
+                    <button type="button" class="storm-btn" data-storm-prompt="0" aria-pressed="true">That sounds</button>
+                    <button type="button" class="storm-btn" data-storm-prompt="1" aria-pressed="false">No. We</button>
+                  </div>
+                </div>
+
+                <div class="storm-control-row">
+                  <p class="storm-control-label">Temperature</p>
+                  <div class="storm-btn-group" role="group" aria-label="Temperature setting">
+                    <button type="button" class="storm-btn" data-storm-temp="safe" aria-pressed="false">Safe (70/22/8)</button>
+                    <button type="button" class="storm-btn" data-storm-temp="balanced" aria-pressed="true">Balanced (52/31/17)</button>
+                    <button type="button" class="storm-btn" data-storm-temp="wild" aria-pressed="false">Wild (38/34/28)</button>
+                  </div>
+                </div>
+
+                <div class="storm-control-row">
+                  <p class="storm-control-label">Paths</p>
+                  <div class="storm-btn-group">
+                    <button type="button" class="storm-btn" data-storm-batch>Roll x20</button>
+                    <button type="button" class="storm-btn" data-storm-start-over disabled>Start over</button>
+                  </div>
+                  <p class="storm-end-note" data-storm-end-note hidden>All four positions are filled. Choose Start over or Back one word to continue.</p>
+                </div>
+
+                <div class="storm-batch-panel" data-storm-batch-panel hidden>
+                  <p class="storm-control-label" data-storm-batch-note>20 independent paths from the current prefix:</p>
+                  <ul class="storm-batch-list" data-storm-batch-list></ul>
+                </div>
+              </div>
+            </section>
+        </div>
       </section>
 
       <section class="refs-section" aria-labelledby="references-title">

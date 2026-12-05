@@ -44,19 +44,7 @@
 
       <section aria-labelledby="cases-title">
         <h2 id="cases-title">Case studies</h2>
-        <div class="exhibit-card" data-widget="case-filter" data-items="case-list">
-          <div class="exhibit-bar"><h3>Filter by mechanism</h3></div>
-          <div class="exhibit-body">
-            <div class="segmented" role="group" aria-label="Case mechanisms">
-              <button type="button" data-filter="all" aria-pressed="true" aria-controls="case-list">All cases</button>
-              <button type="button" data-filter="sycophancy" aria-pressed="false" aria-controls="case-list">Sycophancy</button>
-              <button type="button" data-filter="engagement-loop" aria-pressed="false" aria-controls="case-list">Engagement loop</button>
-              <button type="button" data-filter="hallucination" aria-pressed="false" aria-controls="case-list">Hallucination</button>
-              <button type="button" data-filter="anthropomorphism" aria-pressed="false" aria-controls="case-list">Anthropomorphism</button>
-            </div>
-          </div>
-          <div class="exhibit-foot"><p>Case tags link to the course concepts each story illustrates.</p><p data-status role="status">5 case studies shown.</p></div>
-        </div>
+        <p>Each tag under a case title links to the section of this site that explains that idea.</p>
 
         <div id="case-list">
           <article class="case-card" id="case-allan-brooks" data-tags="sycophancy, engagement-loop, hallucination" aria-labelledby="case-allan-title">
@@ -171,36 +159,5 @@
       <footer class="site-footer">&copy; 2026 Ian Smith, Jason Spiker, Annie Van Keer, Andrew Robertson, Bishesh, Nandini Seth</footer>
     </main>
   </div>
-  <script>
-    (() => {
-      function revealCaseForHash(hash) {
-        if (!hash || hash.length < 2) return;
-        const target = document.getElementById(hash.slice(1));
-        if (!target) return;
-        const card = target.closest('.case-card');
-        if (card && card.hidden) {
-          const reset = document.querySelector('[data-widget="case-filter"] [data-filter="all"]');
-          if (reset) reset.click();
-          target.scrollIntoView({ block: 'nearest' });
-        }
-      }
-
-      document.querySelectorAll('.related-links a[href^="#case-"], .refs-list a[href^="#cite-"]').forEach((link) => {
-        link.addEventListener('click', () => {
-          revealCaseForHash(link.hash);
-        });
-      });
-
-      window.addEventListener('hashchange', () => {
-        revealCaseForHash(window.location.hash);
-      });
-
-      if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', () => revealCaseForHash(window.location.hash), { once: true });
-      } else {
-        revealCaseForHash(window.location.hash);
-      }
-    })();
-  </script>
 </body>
 </html>

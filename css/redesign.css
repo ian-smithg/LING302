@@ -1371,6 +1371,59 @@
   color: var(--ground);
 }
 
+/* Home: How we built this site, collapsed exhibit */
+.site-redesign .build-section {
+  margin-top: var(--space-6);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--rule-light);
+}
+
+.site-redesign .build-section > h3 {
+  max-inline-size: var(--measure);
+}
+
+.site-redesign .build-exhibit-toggle {
+  margin-block: var(--space-4) 0;
+}
+
+.site-redesign .build-exhibit-toggle[hidden],
+.site-redesign .build-exhibit[hidden] {
+  display: none;
+}
+
+.site-redesign .build-toggle {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  padding: 0.55rem 1rem;
+  background-color: var(--forest);
+  color: var(--ground);
+  border: 1.5px solid var(--forest);
+  border-radius: var(--radius-sm);
+  font-family: var(--sans);
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.site-redesign .build-toggle:hover {
+  background-color: var(--forest-hover);
+  border-color: var(--forest-hover);
+}
+
+.site-redesign .build-toggle[aria-expanded="true"] {
+  background-color: transparent;
+  color: var(--forest);
+}
+
+.site-redesign .build-toggle[aria-expanded="true"]:hover {
+  background-color: var(--forest-tint);
+}
+
+.site-redesign .build-exhibit {
+  margin-block-start: var(--space-4);
+}
+
 /* References section */
 .site-redesign .refs-section {
   max-inline-size: var(--measure);

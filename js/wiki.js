@@ -423,7 +423,7 @@
     initGlossary();
     document.querySelectorAll('#storm-exhibit').forEach(initStorm);
     document.querySelectorAll('[data-widget="next-word"]').forEach(initNextWord);
-    document.querySelectorAll('[data-widget="twins-reveal"], [data-widget="ullman-bag"], [data-widget="warmth-compare"]').forEach(initPanels);
+    document.querySelectorAll('[data-widget="twins-reveal"], [data-widget="ullman-bag"], [data-widget="warmth-compare"], [data-widget="variety-compare"]').forEach(initPanels);
     document.querySelectorAll('[data-widget="case-filter"]').forEach((root) => initFilter(root, false));
     document.querySelectorAll('[data-widget="resource-filter"]').forEach((root) => initFilter(root, true));
     document.querySelectorAll('[data-widget="self-check"]').forEach(initSelfCheck);

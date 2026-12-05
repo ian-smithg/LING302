@@ -6,13 +6,8 @@
   <title>Does it understand you? | LING 302 Wiki</title>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/redesign.css">
-  <link rel="stylesheet" href="css/noise-message.css">
   <script src="js/site-nav.js" defer></script>
   <script src="js/wiki.js" defer></script>
-  <script src="vendor/three.iife.min.js" defer></script>
-  <script src="js/shader-stage.js" defer></script>
-  <script src="js/noise-data.js" defer></script>
-  <script src="js/noise-message.js" defer></script>
 </head>
 <body class="site-redesign layout-article">
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -242,71 +237,32 @@
         <h2 id="anthropomorphism">Why it feels like it understands you</h2>
         <p>Part of the answer is that we treat machines as social beings without meaning to. Clifford Nass and Youngme Moon found that people are generally polite to computers, return their favours, and sometimes apply gender stereotypes to them, all while knowing computers have no feelings.<sup><a class="cite" id="cite-6" href="#ref-6" aria-label="Reference 6">[6]</a></sup> This is known as the CASA paradigm: Computers Are Social Actors.</p>
         <p>We also decide who to trust based on surface cues. Young children are generally less willing to learn from a speaker who has made mistakes or sounds uncertain.<sup><a class="cite" href="#ref-1" aria-label="Reference 1">[1]</a></sup> Chatbots can be designed to hit these cues, which may say nothing about their real abilities.<sup><a class="cite" href="#ref-1" aria-label="Reference 1">[1]</a></sup> Posner, Park and Schmitt found that when a chatbot varies its wording, people see it as more capable of thinking and planning, and trust it more.<sup><a class="cite" id="cite-7" href="#ref-7" aria-label="Reference 7">[7]</a></sup> When researchers turned up ChatGPT's “temperature,” a setting that makes its answers more varied, those answers became less accurate.<sup><a class="cite" href="#ref-1" aria-label="Reference 1">[1]</a></sup><sup><a class="cite" href="#ref-7" aria-label="Reference 7">[7]</a></sup></p>
-        <!-- B8: An unexpected word exhibit slot -->
-        <div class="wide-slot" data-exhibit-slot="noise-or-message">
-          <section id="noise-or-message" class="exhibit-card noise-exhibit" data-exhibit="noise" aria-labelledby="noise-title">
-            <div class="exhibit-bar">
-              <h3 id="noise-title">An unexpected word</h3>
-              <p class="noise-disclosure" data-noise-disclosure>We wrote these examples to illustrate how a reader might interpret a word.</p>
+        <div class="wide-slot">
+          <section id="asked-three-times" class="exhibit-card" data-widget="variety-compare" aria-labelledby="variety-title">
+          <div class="exhibit-bar"><h3 id="variety-title">Same question, asked three times</h3></div>
+          <div class="exhibit-body">
+            <p><strong>Prompt:</strong> &ldquo;Can you recommend a movie for tonight?&rdquo;</p>
+            <div class="segmented" role="group" aria-label="Reply wording">
+              <button type="button" class="seg-btn" data-show="same" aria-controls="variety-same" aria-pressed="true">Same wording</button>
+              <button type="button" class="seg-btn" data-show="varied" aria-controls="variety-varied" aria-pressed="false">Varied wording</button>
             </div>
-            <div class="exhibit-body">
-              <p class="noise-intro" data-noise-intro>An unexpected word can change how a reply feels.</p>
-
-              <div class="noise-controls" data-noise-controls hidden>
-                <div class="noise-examples" role="group" aria-label="Choose an example">
-                  <button type="button" class="noise-example-btn" data-noise-example="walk" aria-pressed="true">How was your walk?</button>
-                  <button type="button" class="noise-example-btn" data-noise-example="library" aria-pressed="false">How was the new library?</button>
-                </div>
-
-                <div class="noise-stage" data-noise-plot>
-                  <svg data-noise-static viewBox="0 0 640 180" preserveAspectRatio="none" aria-hidden="true">
-                    <line x1="48" y1="154" x2="592" y2="154" stroke="var(--rule-light, #D6CEBC)" stroke-width="1.5"/>
-                  </svg>
-                  <canvas aria-hidden="true"></canvas>
-                  <div class="noise-stage-content">
-                    <p class="noise-prompt-line"><span class="noise-role">Prompt</span> <span data-noise-prompt>How was your walk?</span></p>
-                    <p class="noise-reply-line" data-noise-reply>The streets felt <span class="noise-word" data-noise-target>unhurried</span> after the rain.</p>
-                  </div>
-                </div>
-
-                <p class="noise-question" data-noise-question>Did this word feel deliberate to you?</p>
-                <div class="noise-actions">
-                  <button type="button" class="noise-choice-btn" data-noise-choice="deliberate" aria-pressed="false">Felt deliberate</button>
-                  <button type="button" class="noise-choice-btn" data-noise-choice="unsure" aria-pressed="false">Unsure</button>
-                  <button type="button" class="noise-show-btn" data-noise-show>Show example</button>
-                </div>
-
-                <div class="noise-reveal" data-noise-reveal hidden>
-                  <div class="noise-score-row">
-                    <span class="noise-score-value" data-noise-score>0.04</span>
-                    <span class="noise-score-label" data-noise-score-label>Illustrative probabilities</span>
-                  </div>
-                  <p class="noise-response-note" data-noise-response-note></p>
-                  <p class="noise-caveat" data-noise-caveat>This score shows how likely the word was in this example. It cannot tell us what someone meant.</p>
-                </div>
-
-                <p class="noise-status" role="status" aria-live="polite" data-noise-status></p>
+            <div id="variety-same" data-panel="same">
+              <div class="callout-box variety-replies">
+                <p><strong>Ask 1:</strong> &ldquo;I recommend Spirited Away. It is a well-reviewed animated film.&rdquo;</p>
+                <p><strong>Ask 2:</strong> &ldquo;I recommend Spirited Away. It is a well-reviewed animated film.&rdquo;</p>
+                <p><strong>Ask 3:</strong> &ldquo;I recommend Spirited Away. It is a well-reviewed animated film.&rdquo;</p>
               </div>
-
-              <div class="noise-static-explanation" data-noise-fallback-note hidden>
-                <p><strong>Static example (interactive data unavailable):</strong></p>
-                <p>Prompt: How was your walk?</p>
-                <p>Reply: The streets felt <span class="noise-word">unhurried</span> after the rain.</p>
-                <p>A reader may notice an unexpected word like “unhurried” and wonder whether it was chosen deliberately. A language model assigns a likelihood to a word from patterns in text, and that score cannot tell us what someone meant.</p>
+            </div>
+            <div id="variety-varied" data-panel="varied">
+              <div class="callout-box variety-replies">
+                <p><strong>Ask 1:</strong> &ldquo;How about Spirited Away? It&rsquo;s a gorgeous, strange little adventure.&rdquo;</p>
+                <p><strong>Ask 2:</strong> &ldquo;Spirited Away would be a great pick tonight.&rdquo;</p>
+                <p><strong>Ask 3:</strong> &ldquo;Try Spirited Away if you want something cozy and a bit magical.&rdquo;</p>
               </div>
-
-              <noscript>
-                <div class="noise-static-explanation">
-                  <p><strong>Static example (JavaScript disabled):</strong></p>
-                  <p>Prompt: How was your walk?</p>
-                  <p>Reply: The streets felt <span class="noise-word">unhurried</span> after the rain.</p>
-                  <p>A reader may notice an unexpected word like “unhurried” and wonder whether it was chosen deliberately. A language model assigns a likelihood to a word from patterns in text, and that score cannot tell us what someone meant.</p>
-                </div>
-              </noscript>
             </div>
-            <div class="exhibit-foot">
-              <p data-noise-study>Related study: <a href="#ref-7">Variability, Mind Perception, and Trust in Artificial Intelligence</a></p>
-            </div>
+            <p>Both versions recommend the same movie. Only the wording changes.</p>
+          </div>
+          <div class="exhibit-foot"><p>Illustrative replies written for this exhibit. In Posner, Park and Schmitt&rsquo;s studies, people rated the chatbot with varied wording as more likely to give accurate information.<sup><a class="cite" href="#ref-7" aria-label="Reference 7">[7]</a></sup></p></div>
           </section>
         </div>
         <h3 id="sycophancy">Warmth and agreement</h3>
@@ -327,7 +283,7 @@
               </blockquote>
             </div>
             <div id="warmth-accurate" data-panel="accurate">
-              <blockquote class="content-note">
+              <blockquote class="callout-box">
                 <p><strong>Accurate example</strong></p>
                 <p>“No. That's a myth. We use different parts of the brain for different tasks.”</p>
               </blockquote>

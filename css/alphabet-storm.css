@@ -693,26 +693,3 @@
     margin-inline-start: auto;
   }
 }
-
-/* Legacy disclosure wrapper */
-details[data-legacy-storm] {
-  margin-top: var(--space-5, 1.5rem);
-  border: 1.5px solid var(--rule-strong, #6E6A5C);
-  border-radius: var(--radius-md, 6px);
-  background-color: var(--paper-inset, #ECE3D0);
-  padding: var(--space-3, 0.75rem) var(--space-4, 1rem);
-}
-
-details[data-legacy-storm] > summary {
-  min-block-size: 44px;
-  display: flex;
-  align-items: center;
-  font-family: var(--sans, "Schibsted Grotesk", system-ui, sans-serif);
-  font-weight: 700;
-  color: var(--ink, #22261C);
-  cursor: pointer;
-}
-
-details[data-legacy-storm][open] > summary {
-  margin-bottom: var(--space-3, 0.75rem);
-}

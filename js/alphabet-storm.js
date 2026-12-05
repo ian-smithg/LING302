@@ -890,74 +890,48 @@
     render(false);
   }
 
-  function initLegacyDisclosure() {
-    const details = document.querySelector('details[data-legacy-storm]');
-    if (!details) return;
-    const legacyRoot = details.querySelector('#storm-exhibit');
-    if (!legacyRoot) return;
+  // Home keeps the exhibit collapsed behind a Show/Hide button so it does not
+  // interrupt the reading flow. Without JavaScript the exhibit stays visible
+  // and the button stays hidden.
+  function initRevealToggle() {
+    const button = document.querySelector('[data-build-toggle]');
+    const wrap = document.querySelector('[data-build-toggle-wrap]');
+    const panel = button && document.getElementById(button.getAttribute('aria-controls'));
+    if (!button || !panel) return;
 
-    // Resolve the fragment once. A malformed percent-encoded fragment falls
-    // back to its raw text so initialization cannot throw a URIError.
-    function fragmentId(hash) {
-      if (!hash || hash === '#') return null;
-      const raw = hash.slice(1);
-      try {
-        return decodeURIComponent(raw);
-      } catch (error) {
-        if (!(error instanceof URIError)) throw error;
-        return raw;
-      }
+    function setOpen(open) {
+      panel.hidden = !open;
+      button.setAttribute('aria-expanded', String(open));
+      button.textContent = open ? 'Hide the exhibit' : 'Show the exhibit';
+      // The walkthrough measures its cards on resize; they have no size while hidden.
+      if (open) window.dispatchEvent(new Event('resize'));
     }
 
-    function targetsLegacy(id) {
-      if (!id) return false;
-      const target = document.getElementById(id);
-      return Boolean(target && (target === legacyRoot || legacyRoot.contains(target)));
-    }
-
-    function openAndReveal(id, moveFocus) {
-      if (!targetsLegacy(id)) return false;
-      details.open = true;
-      const target = document.getElementById(id);
-      if (target) {
+    function openForHash() {
+      const id = window.location.hash.slice(1);
+      if (!id) return;
+      let target = null;
+      try { target = document.getElementById(decodeURIComponent(id)); } catch (error) { target = document.getElementById(id); }
+      if (target && panel.contains(target) && panel.hidden) {
+        setOpen(true);
         target.scrollIntoView();
-        if (moveFocus) {
-          if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
-          target.focus({ preventScroll: true });
-        }
       }
-      return true;
     }
 
-    // Collapse on initial enhancement only when page hash is outside legacy subtree
-    const initialId = fragmentId(window.location.hash);
-    if (!targetsLegacy(initialId)) {
-      details.open = false;
-    } else {
-      openAndReveal(initialId, false);
-    }
-
-    window.addEventListener('hashchange', () => {
-      openAndReveal(fragmentId(window.location.hash), true);
+    button.addEventListener('click', () => {
+      const open = panel.hidden;
+      if (!open && panel.contains(document.activeElement)) button.focus();
+      setOpen(open);
     });
+    window.addEventListener('hashchange', openForHash);
 
-    document.addEventListener('click', (event) => {
-      const link = event.target.closest('a[href^="#"]');
-      if (!link) return;
-      const href = link.getAttribute('href');
-      const id = fragmentId(href);
-      if (targetsLegacy(id)) {
-        event.preventDefault();
-        if (window.location.hash !== href) {
-          window.history.pushState(null, '', href);
-        }
-        openAndReveal(id, true);
-      }
-    });
+    if (wrap) wrap.hidden = false;
+    setOpen(false);
+    openForHash();
   }
 
   window.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('[data-storm-exhibit]').forEach(initExhibit);
-    initLegacyDisclosure();
+    initRevealToggle();
   }, { once: true });
 }());
